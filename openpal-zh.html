@@ -4,14 +4,14 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>OpenPAL 宠物与动物纵向数据开放标准 · GoCollars</title>
-  <meta name="description" content="OpenPAL v0.1.0：面向犬猫行为、穿戴传感与健康研究的开放 Parquet 数据协议。">
+  <meta name="description" content="OpenPAL v0.1.0 已上线 PyPI：面向犬猫行为、穿戴传感与健康研究的开放 Parquet 数据标准与 Python 工具链。">
   <link rel="canonical" href="https://gocollars.github.io/openpal-zh.html">
   <link rel="alternate" hreflang="x-default" href="openpal.html">
   <link rel="alternate" hreflang="en" href="openpal.html">
   <link rel="alternate" hreflang="zh-CN" href="openpal-zh.html">
   <link rel="icon" href="demo/assets/favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="site.css">
-  <script defer src="site.js"></script>
+  <link rel="stylesheet" href="site.css?v=openpal-2">
+  <script defer src="site.js?v=openpal-2"></script>
 </head>
 <body>
   <header class="site-nav">
@@ -42,44 +42,367 @@
     <section class="protocol-hero">
       <div class="wrap">
         <div class="protocol-hero-inner">
-          <span class="eyebrow-pill"><i class="dot" aria-hidden="true"></i>OpenPAL v0.1.0 · 开放标准</span>
+          <span class="eyebrow-pill"><i class="dot" aria-hidden="true"></i>OpenPAL v0.1.0 · 已上线 PyPI</span>
           <h1>让宠物数据，<br><em>经得起复现。</em></h1>
-          <p class="lead">OpenPAL 是面向宠物与动物的纵向数据开放标准。它用 Parquet 记录行为、传感信号与健康变化，让每条记录都能追溯到来源。</p>
+          <p class="lead">宠物与动物纵向数据开放标准——用 Parquet 组织行为、传感与健康记录，内置 18 套适配器与防泄露加载器（Apache-2.0）。</p>
           <div class="actions">
-            <a class="btn btn-primary" download href="OpenPAL-zh.md">下载 0.1.0 规范 <span aria-hidden="true">↓</span></a>
-            <a class="btn btn-secondary" href="demo/zh.html"><i class="play-dot" aria-hidden="true"></i>体验行为识别</a>
+            <a class="btn btn-primary" href="https://github.com/GoCollars/OpenPAL/blob/main/README.zh-CN.md">GitHub 代码仓库 <span class="arrow" aria-hidden="true">↗</span></a>
+            <a class="btn btn-secondary" href="https://pypi.org/project/openpal/">PyPI · v0.1.0 ↗</a>
+            <a class="btn btn-secondary" download href="OpenPAL-zh.md">下载 0.1.0 规范 ↓</a>
+          </div>
+          <div class="install-pill">
+            <code id="openpal-install-zh" data-raw='python -m pip install "openpal[imu]==0.1.0"'><span class="cmd-prompt">$ </span>python -m pip install "openpal[imu]==0.1.0"</code>
+            <button class="copy-btn" type="button" data-copy="openpal-install-zh">复制</button>
           </div>
         </div>
 
         <div class="arch-showcase reveal">
-          <div class="pipeline-row" aria-label="OpenPAL 五段式数据管线">
-            <span class="pipe-step">原始数据</span>
-            <span class="pipe-arrow" aria-hidden="true">→</span>
-            <span class="pipe-step">OpenPAL ETL</span>
-            <span class="pipe-arrow" aria-hidden="true">→</span>
-            <span class="pipe-step is-core">OpenPAL Package</span>
-            <span class="pipe-arrow" aria-hidden="true">→</span>
-            <span class="pipe-step">Task YAML</span>
-            <span class="pipe-arrow" aria-hidden="true">→</span>
-            <span class="pipe-step">Loader 与模型</span>
-          </div>
-          <div class="pkg-grid">
-            <div class="pkg-col">
-              <code>metadata/</code>
-              <p>清单、词典与研究划分</p>
-              <div class="pkg-files">manifest.json<br>codes.parquet<br>splits.parquet</div>
+          <div class="arch-legend">
+            <div class="arch-head-left">
+              <span class="arch-caption">端到端数据流架构</span>
+              <span class="arch-hint">点击任意节点查看真实示例</span>
             </div>
-            <div class="pkg-col">
-              <code>data/</code>
-              <p>Parquet 分表：动物、会话与事件</p>
-              <div class="pkg-files">entities.parquet<br>sessions.parquet<br>events/*.parquet<br>reports.parquet</div>
-            </div>
-            <div class="pkg-col">
-              <code>assets/</code>
-              <p>原生 IMU 信号与音频</p>
-              <div class="pkg-files">index.parquet<br>raw/...</div>
+            <div class="arch-keys" aria-hidden="true">
+              <span class="arch-key"><i class="k-data"></i>原始数据</span>
+              <span class="arch-key"><i class="k-pkg"></i>标准数据包</span>
+              <span class="arch-key"><i class="k-tool"></i>Python 模块</span>
+              <span class="arch-key"><i class="k-cfg"></i>任务配置</span>
             </div>
           </div>
+
+          <div class="arch-flow" role="tablist" aria-label="交互式 OpenPAL 数据流节点">
+            <button type="button" class="stage-btn flow-node is-raw" id="tab-raw-zh" role="tab" aria-selected="false" aria-controls="panel-raw-zh" tabindex="-1" data-stage="raw">
+              <span class="node-ico" aria-hidden="true">
+                <svg viewBox="0 0 20 20"><path d="M5 3.5h6.5L15 7v9.5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1v-12a1 1 0 0 1 1-1Z"/><path d="M11.5 3.5V7H15"/><path d="M7 11h6M7 14h4"/></svg>
+              </span>
+              <div class="node-body">
+                <span class="node-kind">原始输入</span>
+                <strong>原始数据</strong>
+                <small>CSV · WAV · IMU</small>
+              </div>
+            </button>
+
+            <div class="flow-edge is-etl">
+              <div class="edge-track">
+                <span class="edge-line" aria-hidden="true"></span>
+                <button type="button" class="stage-btn tool-pill" id="tab-etl-zh" role="tab" aria-selected="false" aria-controls="panel-etl-zh" tabindex="-1" data-stage="etl"><i aria-hidden="true"></i>openpal-etl</button>
+                <span class="edge-line" aria-hidden="true"></span>
+                <span class="edge-head" aria-hidden="true">▸</span>
+              </div>
+              <span class="edge-sub">无损转换与哈希</span>
+            </div>
+
+            <button type="button" class="stage-btn flow-node is-package" id="tab-package-zh" role="tab" aria-selected="true" aria-controls="panel-package-zh" tabindex="0" data-stage="package">
+              <span class="node-ico" aria-hidden="true">
+                <svg viewBox="0 0 20 20"><path d="M10 2.5 16.5 6v8L10 17.5 3.5 14V6L10 2.5Z"/><path d="M10 10 16.5 6M10 10 3.5 6M10 10v7.5"/></svg>
+              </span>
+              <div class="node-body">
+                <span class="node-kind">标准数据包</span>
+                <strong>OpenPAL Package</strong>
+                <small>Parquet · SHA-256</small>
+              </div>
+            </button>
+
+            <div class="flow-config">
+              <button type="button" class="stage-btn config-chip" id="tab-config-zh" role="tab" aria-selected="false" aria-controls="panel-config-zh" tabindex="-1" data-stage="config">
+                <span class="config-ico" aria-hidden="true">
+                  <svg viewBox="0 0 20 20"><path d="M3.5 6h13M3.5 10h13M3.5 14h13"/><circle cx="7" cy="6" r="1.7" fill="currentColor" stroke="none"/><circle cx="13" cy="10" r="1.7" fill="currentColor" stroke="none"/><circle cx="8.5" cy="14" r="1.7" fill="currentColor" stroke="none"/></svg>
+                </span>
+                <div class="config-text">
+                  <span class="config-kind">任务配置 · .yaml</span>
+                  <strong>OpenPAL Task Config</strong>
+                  <small>类别 · 划分 · 切窗规则</small>
+                </div>
+              </button>
+              <div class="config-stem" aria-hidden="true"><span>▾</span></div>
+            </div>
+
+            <div class="flow-edge is-loader">
+              <div class="edge-track">
+                <span class="edge-line" aria-hidden="true"></span>
+                <button type="button" class="stage-btn tool-pill" id="tab-loader-zh" role="tab" aria-selected="false" aria-controls="panel-loader-zh" tabindex="-1" data-stage="loader"><i aria-hidden="true"></i>openpal-loader</button>
+                <span class="edge-line" aria-hidden="true"></span>
+                <span class="edge-head" aria-hidden="true">▸</span>
+              </div>
+              <span class="edge-sub">防泄露校验与加载</span>
+            </div>
+
+            <button type="button" class="stage-btn flow-node is-output" id="tab-output-zh" role="tab" aria-selected="false" aria-controls="panel-output-zh" tabindex="-1" data-stage="output">
+              <span class="node-ico" aria-hidden="true">
+                <svg viewBox="0 0 20 20"><rect x="3.5" y="3.5" width="5.5" height="5.5" rx="1.2"/><rect x="11" y="3.5" width="5.5" height="5.5" rx="1.2"/><rect x="3.5" y="11" width="5.5" height="5.5" rx="1.2"/><rect x="11" y="11" width="5.5" height="5.5" rx="1.2"/></svg>
+              </span>
+              <div class="node-body">
+                <span class="node-kind">模型输入</span>
+                <strong>训练样本</strong>
+                <small>NumPy (X, y)</small>
+              </div>
+            </button>
+          </div>
+
+          <div class="arch-inspector">
+            <div class="arch-panel" id="panel-raw-zh" role="tabpanel" aria-labelledby="tab-raw-zh" data-panel="raw" hidden>
+              <div class="pkg-panel-head">
+                <span class="pkg-panel-tag is-raw">原始数据 · 上游文件示例</span>
+                <span class="pkg-panel-note">原样保留上游下载文件，18 套适配器直接读取不同格式</span>
+              </div>
+              <div class="pkg-grid">
+                <div class="pkg-col">
+                  <code>DogMove（犬 IMU）</code>
+                  <p>45 只犬的 100 Hz 六轴项圈原始记录</p>
+                  <div class="pkg-files">raw/dogmove/<br>├── DogInfo.csv<br>└── DogMoveData_csv_format.zip</div>
+                </div>
+                <div class="pkg-col">
+                  <code>CatMeows（猫音频）</code>
+                  <p>8 kHz WAV 片段，猫号与情境编码在文件名中</p>
+                  <div class="pkg-files">raw/catmeows/<br>└── dataset.zip<br>&nbsp;&nbsp;&nbsp;&nbsp;└── B_01_EU_FN_A_101.wav</div>
+                </div>
+                <div class="pkg-col">
+                  <code>其余 16 种格式</code>
+                  <p>覆盖声学、穿戴 IMU、临床表与跨物种数据</p>
+                  <div class="pkg-files">dogspeak · barkopedia · fsd50k<br>adtb · dunford · gruen · ataxia<br>运行 `openpal adapters` 查看全部</div>
+                </div>
+              </div>
+            </div>
+
+            <div class="arch-panel" id="panel-etl-zh" role="tabpanel" aria-labelledby="tab-etl-zh" data-panel="etl" hidden>
+              <div class="pkg-panel-head">
+                <span class="pkg-panel-tag is-tool">openpal-etl · 无损转换与哈希</span>
+                <span class="pkg-panel-note">一次转换锁定 SHA-256 与同宠证据，落盘前先完成重复扫描</span>
+              </div>
+              <div class="inspect-split">
+                <div class="inspect-code">
+<pre><span class="c-dim"># 一键从 DogMove 原始文件构建 OpenPAL 标准包</span>
+<span class="c-key">openpal build</span> dogmove \
+  --raw raw/dogmove \
+  --out work/dogs \
+  --splits dogmove
+
+<span class="c-ok">✓</span> 45 只已核验犬只（27 训 / 9 验 / 9 测）
+<span class="c-ok">✓</span> 源文件 SHA-256 与 release_id 锁定写入 manifest.json
+<span class="c-ok">✓</span> 信号内容重复扫描结果写入 metadata/duplicates.json</pre>
+                </div>
+                <div class="inspect-cards">
+                  <div class="inspect-item">
+                    <strong>零破坏性落盘</strong>
+                    <p>原始采样率、单位与波形全部原样保留，不同研究任务可反复复用同一个数据包。</p>
+                  </div>
+                  <div class="inspect-item">
+                    <strong>逐行可回溯来源</strong>
+                    <p>每条记录都带 <code>record_id</code> 与 <code>source_locator</code>，可精确追查到原始文件与行号。</p>
+                  </div>
+                  <div class="inspect-links">
+                    <a href="https://github.com/GoCollars/OpenPAL/blob/main/packages/openpal-etl/README.md">查看 18 套适配器指南 ↗</a>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="arch-panel" id="panel-package-zh" role="tabpanel" aria-labelledby="tab-package-zh" data-panel="package">
+              <div class="pkg-panel-head">
+                <span class="pkg-panel-tag">OpenPAL Package 内部结构</span>
+                <span class="pkg-panel-note">所有数据集统一采用的三目录无损 Parquet 结构</span>
+              </div>
+              <div class="pkg-grid">
+                <div class="pkg-col">
+                  <code>metadata/</code>
+                  <p>清单、词典、划分与重复审计</p>
+                  <div class="pkg-files">manifest.json<br>codes.parquet<br>splits.parquet<br>duplicates.json</div>
+                </div>
+                <div class="pkg-col">
+                  <code>data/</code>
+                  <p>Parquet 分表：动物、会话与事件</p>
+                  <div class="pkg-files">entities.parquet<br>sessions.parquet<br>events/*.parquet<br>reports.parquet</div>
+                </div>
+                <div class="pkg-col">
+                  <code>assets/</code>
+                  <p>原生 IMU 信号与音频原件</p>
+                  <div class="pkg-files">index.parquet<br>raw/...</div>
+                </div>
+              </div>
+            </div>
+
+            <div class="arch-panel" id="panel-config-zh" role="tabpanel" aria-labelledby="tab-config-zh" data-panel="config" hidden>
+              <div class="pkg-panel-head">
+                <span class="pkg-panel-tag is-config">OpenPAL Task Config · tasks/dog_behavior.yaml</span>
+                <span class="pkg-panel-note">用声明式配置定义研究任务，切换切窗、类别或分组无需重跑 ETL</span>
+              </div>
+              <div class="inspect-split">
+                <div class="inspect-code">
+<pre><span class="c-key">task</span>: dog_behavior_7class
+<span class="c-key">dataset</span>: [dogmove]
+<span class="c-key">input</span>: {modality: imu, location: neck, channels: [ax, ay, az, gx, gy, gz], sampling_rate: 50}
+<span class="c-key">window</span>: {duration_seconds: 2, stride_seconds: 2, output_samples: 96, crop: center}
+<span class="c-key">target</span>: {label: behavior, classes: [Galloping, Lying chest, Sitting, Sniffing, Standing, Trotting, Walking]}
+<span class="c-key">split</span>: {strategy: predefined, group_by: animal_ref}
+<span class="c-key">deduplication</span>: {policy: drop_cross_split_and_conflicts}
+<span class="c-key">normalization</span>: {method: zscore, fit_on: train}</pre>
+                </div>
+                <div class="inspect-cards">
+                  <div class="inspect-item">
+                    <strong>一包多任务复用</strong>
+                    <p>直接传内置任务名（<code>dog_behavior</code>、<code>cat_context</code>），或传入自定义 <code>--task my_task.yaml</code>。</p>
+                  </div>
+                  <div class="inspect-item">
+                    <strong>配置自带防泄露规则</strong>
+                    <p>按 <code>animal_ref</code> 分组、自动剔除跨集重复/冲突项，并规定仅用训练集估算标准化参数。</p>
+                  </div>
+                  <div class="inspect-links">
+                    <a href="https://github.com/GoCollars/OpenPAL/blob/main/tasks/dog_behavior.yaml">dog_behavior.yaml ↗</a>
+                    <a href="https://github.com/GoCollars/OpenPAL/blob/main/tasks/cat_context.yaml">cat_context.yaml ↗</a>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="arch-panel" id="panel-loader-zh" role="tabpanel" aria-labelledby="tab-loader-zh" data-panel="loader" hidden>
+              <div class="pkg-panel-head">
+                <span class="pkg-panel-tag is-tool">openpal-loader · 严格门禁与信号转换</span>
+                <span class="pkg-panel-note">结合数据包与 OpenPAL Task Config，在加载阶段自动拦截泄露</span>
+              </div>
+              <div class="inspect-split">
+                <div class="inspect-code">
+<pre><span class="c-key">from</span> openpal <span class="c-key">import</span> load_dataset
+
+<span class="c-dim"># 1. 训练前执行任务级严格体检</span>
+<span class="c-dim">#    $ openpal validate work/dogs --task dog_behavior --strict</span>
+
+<span class="c-dim"># 2. 自动完成 100→50 Hz 多相滤波降采样与仅训练集 z-score</span>
+train = load_dataset(<span class="c-ok">"work/dogs"</span>, <span class="c-ok">"dog_behavior"</span>, <span class="c-ok">"train"</span>)
+window, label = train[0]</pre>
+                </div>
+                <div class="inspect-cards">
+                  <div class="inspect-item">
+                    <strong>按模态自动预处理</strong>
+                    <p>DogMove 多相滤波 100→50 Hz 并裁取中心 96 点；CatMeows 按需流式读取 8 kHz float32 音频。</p>
+                  </div>
+                  <div class="inspect-item">
+                    <strong>严格仅用训练集统计</strong>
+                    <p>通道均值与标准差（下限 <code>1e-6</code>）只从训练窗拟合，绝不触碰验证集或测试集。</p>
+                  </div>
+                  <div class="inspect-links">
+                    <a href="https://github.com/GoCollars/OpenPAL/tree/main/packages/openpal-loader">查看 openpal-loader 源码 ↗</a>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="arch-panel" id="panel-output-zh" role="tabpanel" aria-labelledby="tab-output-zh" data-panel="output" hidden>
+              <div class="pkg-panel-head">
+                <span class="pkg-panel-tag is-output">训练样本 · 带标签数组与审计属性</span>
+                <span class="pkg-panel-note">直接对接 PyTorch / scikit-learn，每条训练样本仍可追溯源头</span>
+              </div>
+              <div class="inspect-split">
+                <div class="inspect-code">
+<pre><span class="c-key">len</span>(train)             <span class="c-dim"># 16461  （27 只训练犬，7 类行为）</span>
+window.shape           <span class="c-dim"># (6, 96)  float32 [ax, ay, az, gx, gy, gz]</span>
+label                  <span class="c-dim"># 6  -> "Walking"</span>
+train.ids[0]           <span class="c-dim"># 可回溯的样本唯一标识</span>
+train.stats            <span class="c-dim"># 训练集拟合的通道均值与标准差</span>
+train.excluded_assets  <span class="c-ok"># 被自动排除的跨集重复/冲突清单</span></pre>
+                </div>
+                <div class="inspect-cards">
+                  <div class="inspect-item">
+                    <strong>DogMove · <code>dog_behavior</code></strong>
+                    <p>16,461 个训练窗 · 形状 <code>(6, 96)</code> · 7 类动作 · 27 / 9 / 9 只犬互斥划分。</p>
+                  </div>
+                  <div class="inspect-item">
+                    <strong>CatMeows · <code>cat_context</code></strong>
+                    <p>218 段原生 8 kHz 音频 · 3 类情境 · 13 / 4 / 4 只猫互斥划分。</p>
+                  </div>
+                  <div class="inspect-links">
+                    <a href="https://github.com/GoCollars/OpenPAL/blob/main/examples/quickstart.py">运行合成音频快速示例 ↗</a>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="band-soft" id="quickstart">
+      <div class="wrap">
+        <div class="section-head reveal">
+          <p class="kicker">快速上手</p>
+          <h2>三步安装、体检并读取训练样本。</h2>
+        </div>
+
+        <div class="quickstart-grid">
+          <div class="terminal reveal">
+            <div class="terminal-bar">
+              <div class="terminal-dots" aria-hidden="true"><i></i><i></i><i></i></div>
+              <span class="terminal-title">01 · 命令行 — 安装、出包与体检</span>
+              <button class="copy-btn" type="button" data-copy="openpal-cli-zh">复制</button>
+            </div>
+            <pre><code id="openpal-cli-zh" data-raw='python -m pip install "openpal[imu]==0.1.0"
+openpal tasks
+openpal build dogmove --raw raw/dogmove --out work/dogs --splits dogmove
+openpal validate work/dogs --task dog_behavior --strict'><span class="cmd-prompt">$ </span>python -m pip install "openpal[imu]==0.1.0"
+<span class="cmd-prompt">$ </span>openpal tasks
+<span class="cmd-prompt">$ </span>openpal build dogmove --raw raw/dogmove --out work/dogs --splits dogmove
+<span class="cmd-prompt">$ </span>openpal validate work/dogs --task dog_behavior --strict</code></pre>
+            <div class="terminal-output" aria-label="校验输出示例">
+              OpenPAL 0.1.0 · DogMove（27 / 9 / 9 只犬）<br>
+              Schema / Integrity / Provenance &nbsp;&nbsp;<span class="ok">PASS</span><br>
+              Animal identity &amp; Split leakage &nbsp;&nbsp;<span class="ok">PASS</span><br>
+              Task strict gate (dog_behavior) &nbsp;&nbsp;<span class="ok">PASS</span>
+            </div>
+          </div>
+
+          <div class="terminal reveal">
+            <div class="terminal-bar">
+              <div class="terminal-dots" aria-hidden="true"><i></i><i></i><i></i></div>
+              <span class="terminal-title">02 · Python — 读取训练张量</span>
+              <button class="copy-btn" type="button" data-copy="openpal-py-zh">复制</button>
+            </div>
+            <pre><code id="openpal-py-zh" data-raw='from openpal import load_dataset
+
+train = load_dataset("work/dogs", "dog_behavior", "train")
+window, label = train[0]
+print(len(train), window.shape)  # 16461 (6, 96)'>from openpal import load_dataset
+
+train = load_dataset("work/dogs", "dog_behavior", "train")
+window, label = train[0]
+print(len(train), window.shape)  # 16461 (6, 96)</code></pre>
+            <div class="terminal-output" aria-label="Python 加载摘要">
+              DogMove（<code>dog_behavior</code>）· 16,461 窗口 · 形状 <code>(6, 96)</code><br>
+              CatMeows（<code>cat_context</code>）· 218 段音频 · 13 / 4 / 4 只猫<br>
+              通过 <code>train.excluded_assets</code> 审计被排除的重复与冲突项
+            </div>
+          </div>
+        </div>
+
+        <div class="quickstart-note reveal">
+          <span>Python 3.11+ · 仅音频或巡检：<code>pip install openpal</code> · 查看全部 18 种格式：<code>openpal adapters</code></span>
+          <a href="https://github.com/GoCollars/OpenPAL/blob/main/examples/quickstart.py">免下载数据集，直接跑合成示例 ↗</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="band-light" id="repository">
+      <div class="wrap">
+        <div class="section-head reveal">
+          <p class="kicker">GitHub 目录导航</p>
+          <h2>直达 OpenPAL 核心源码模块。</h2>
+        </div>
+
+        <div class="repo-grid">
+          <a class="repo-card reveal" href="https://github.com/GoCollars/OpenPAL/tree/main/packages/openpal">
+            <div class="repo-head"><code>openpal</code><span class="ext" aria-hidden="true">↗</span></div>
+            <p>PyPI 统一入口包，导出 <code>Package</code>、<code>build</code> 与 <code>load_dataset</code>。</p>
+          </a>
+          <a class="repo-card reveal" href="https://github.com/GoCollars/OpenPAL/tree/main/packages/openpal-core">
+            <div class="repo-head"><code>openpal-core</code><span class="ext" aria-hidden="true">↗</span></div>
+            <p>Schema 校验、分层体检、重复扫描与多包逻辑联合。</p>
+          </a>
+          <a class="repo-card reveal" href="https://github.com/GoCollars/OpenPAL/tree/main/packages/openpal-etl">
+            <div class="repo-head"><code>openpal-etl</code><span class="ext" aria-hidden="true">↗</span></div>
+            <p>18 套已注册数据集适配器与 SHA-256 来源追溯构建器。</p>
+          </a>
+          <a class="repo-card reveal" href="https://github.com/GoCollars/OpenPAL/tree/main/packages/openpal-loader">
+            <div class="repo-head"><code>openpal-loader</code><span class="ext" aria-hidden="true">↗</span></div>
+            <p>按 OpenPAL Task Config 重采样、切窗、仅训练集标准化并输出 NumPy 数组。</p>
+          </a>
         </div>
       </div>
     </section>
@@ -113,7 +436,7 @@
           <article class="rule-card reveal">
             <div class="rule-num">04 · LEAKAGE &amp; TERMS</div>
             <h3>训练前自动体检</h3>
-            <p>训练前检查跨集合重复与标签冲突。使用数据前还需核对来源许可。</p>
+            <p>训练前检查跨集合重复与标签冲突，使用数据前严格核对来源许可。</p>
           </article>
         </div>
       </div>
@@ -126,7 +449,10 @@
             <p class="kicker">真实案例</p>
             <h2>一个定位点属于哪只猫？</h2>
             <p>在英国宠物猫 GPS 研究中，坐标与设备佩戴期分表保存。我们用设备编号和佩戴时间匹配了 18,215 条定位记录，每条记录都能唯一对应到 101 只猫中的一只。</p>
-            <a class="inline-link" href="https://github.com/rfordatascience/tidytuesday/tree/main/data/2023/2023-01-31">查看公开数据 <span aria-hidden="true">↗</span></a>
+            <div class="resource-links">
+              <a href="https://github.com/rfordatascience/tidytuesday/tree/main/data/2023/2023-01-31">查看公开数据 ↗</a>
+              <a href="https://github.com/GoCollars/OpenPAL/blob/main/docs/format.md">格式说明文档 ↗</a>
+            </div>
           </div>
           <div class="stat-grid" aria-label="英国家猫 GPS 关联验证统计">
             <div class="stat-tile is-accent">
@@ -150,42 +476,7 @@
       </div>
     </section>
 
-    <section class="band-soft">
-      <div class="wrap methods-grid">
-        <div class="methods-copy reveal">
-          <p class="kicker">命令行示例</p>
-          <h2>构建数据包，校验研究任务。</h2>
-          <p>我们用 DogMove 演示如何按犬只划分训练、验证和测试集，分别包含 27、9 和 9 只犬。请使用 Python 3.11 或更高版本。把 DogInfo.csv 和 DogMoveData_csv_format.zip 放到 <code>raw/dogmove/</code>，即可复现团队制定的划分。</p>
-          <div class="resource-links">
-            <a href="https://pypi.org/project/openpal/">OpenPAL · PyPI ↗</a>
-            <a href="https://github.com/GoCollars/OpenPAL/blob/main/README.zh-CN.md">安装与快速入门 ↗</a>
-            <a href="https://doi.org/10.1016/j.dib.2022.107822">DogMove 论文 ↗</a>
-            <a href="demo/zh.html">查看波形与样本 →</a>
-          </div>
-        </div>
-
-        <div class="terminal reveal">
-          <div class="terminal-bar">
-            <div class="terminal-dots" aria-hidden="true"><i></i><i></i><i></i></div>
-            <span class="terminal-title">openpal · CLI</span>
-            <button class="copy-btn" type="button" data-copy="openpal-cli-zh">复制</button>
-          </div>
-          <pre><code id="openpal-cli-zh" data-raw="python -m pip install &quot;openpal[imu]==0.1.0&quot;
-openpal build dogmove --raw raw/dogmove --out work/dogs --splits dogmove
-openpal validate work/dogs --task dog_behavior --strict"><span class="cmd-prompt">$ </span>python -m pip install &quot;openpal[imu]==0.1.0&quot;
-<span class="cmd-prompt">$ </span>openpal build dogmove --raw raw/dogmove --out work/dogs --splits dogmove
-<span class="cmd-prompt">$ </span>openpal validate work/dogs --task dog_behavior --strict</code></pre>
-          <div class="terminal-output" aria-label="校验输出示例">
-            OpenPAL · DogMove · 校验摘要<br>
-            Schema / Integrity / Provenance &nbsp;&nbsp;<span class="ok">PASS</span><br>
-            Animal identity &amp; Split leakage &nbsp;&nbsp;<span class="ok">PASS</span><br>
-            Task strict gate (dog_behavior) &nbsp;&nbsp;<span class="ok">PASS</span>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <section class="band-light" id="collaborate">
+    <section class="band-soft" id="collaborate">
       <div class="wrap">
         <div class="invite-card reveal">
           <div class="invite-copy">
@@ -194,7 +485,7 @@ openpal validate work/dogs --task dog_behavior --strict"><span class="cmd-prompt
             <p>欢迎贡献新适配器、改进协议，或在你的设备上复现验证。</p>
           </div>
           <div class="invite-actions">
-            <a class="btn btn-primary" href="https://github.com/GoCollars/gocollars.github.io/issues/new?title=%5B%E7%A0%94%E7%A9%B6%E5%90%88%E4%BD%9C%5D+&amp;body=%E6%83%B3%E4%B8%80%E8%B5%B7%E7%A0%94%E7%A9%B6%E7%9A%84%E9%97%AE%E9%A2%98%0A%0A%E5%B7%B2%E6%9C%89%E7%9A%84%E6%96%B9%E6%B3%95%E6%88%96%E5%85%AC%E5%BC%80%E8%B5%84%E6%96%99%0A%0A%E5%B8%8C%E6%9C%9B%E6%80%8E%E6%A0%B7%E5%90%88%E4%BD%9C%0A%0A%E8%AF%B7%E5%8F%AA%E5%A1%AB%E5%86%99%E5%8F%AF%E4%BB%A5%E5%85%AC%E5%BC%80%E7%9A%84%E4%BF%A1%E6%81%AF%E3%80%82">在 GitHub 发起合作 <span class="arrow" aria-hidden="true">↗</span></a>
+            <a class="btn btn-primary" href="https://github.com/GoCollars/OpenPAL/issues/new">在 GitHub 提交 Issue <span class="arrow" aria-hidden="true">↗</span></a>
           </div>
         </div>
       </div>
@@ -218,8 +509,9 @@ openpal validate work/dogs --task dog_behavior --strict"><span class="cmd-prompt
       <div class="footer-links">
         <a href="zh.html">首页</a>
         <a href="demo/zh.html">行为识别</a>
+        <a href="https://pypi.org/project/openpal/">PyPI ↗</a>
         <a href="openpal.html" lang="en" hreflang="en">English</a>
-        <a href="https://github.com/GoCollars">GitHub ↗</a>
+        <a href="https://github.com/GoCollars/OpenPAL">GitHub ↗</a>
       </div>
     </div>
   </footer>

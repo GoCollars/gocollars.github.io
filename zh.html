@@ -9,8 +9,8 @@
   <link rel="alternate" hreflang="en" href="index.html">
   <link rel="alternate" hreflang="zh-CN" href="zh.html">
   <link rel="icon" href="demo/assets/favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="site.css">
-  <script defer src="site.js"></script>
+  <link rel="stylesheet" href="site.css?v=openpal-2">
+  <script defer src="site.js?v=openpal-2"></script>
 </head>
 <body>
   <header class="site-nav">
@@ -132,11 +132,11 @@
         </div>
 
         <div class="research-grid">
-          <a class="research-card reveal" href="openpal-zh.html">
+          <article class="research-card reveal">
             <div class="research-preview" aria-hidden="true">
               <div class="preview-header">
-                <span>openpal validate work/dogs</span>
-                <span class="status-pass">● PASS</span>
+                <span>pip install "openpal[imu]==0.1.0"</span>
+                <span class="status-pass">● PyPI v0.1.0</span>
               </div>
               <div class="tree-chips">
                 <span class="tree-chip">metadata/<small>manifest · splits</small></span>
@@ -145,9 +145,13 @@
               </div>
             </div>
             <h3>OpenPAL 数据标准</h3>
-            <p>保留原始信号与标注，训练前检查跨集合重复和标签冲突。</p>
-            <span class="research-cta">查看规范 <span aria-hidden="true">→</span></span>
-          </a>
+            <p>已上线 PyPI——内置 18 套适配器、同宠核验与训练前防泄露体检。</p>
+            <div class="research-actions">
+              <a href="openpal-zh.html#quickstart">快速上手 <span aria-hidden="true">→</span></a>
+              <a class="muted-link" href="https://github.com/GoCollars/OpenPAL">GitHub ↗</a>
+              <a class="muted-link" href="https://pypi.org/project/openpal/">PyPI ↗</a>
+            </div>
+          </article>
 
           <a class="research-card reveal" href="demo/zh.html">
             <div class="research-preview" aria-hidden="true">

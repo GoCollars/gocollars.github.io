@@ -37,6 +37,38 @@ if (revealNodes.length) {
   }
 }
 
+// Interactive OpenPAL architecture stage inspector.
+document.querySelectorAll('.arch-showcase').forEach((showcase) => {
+  const tabs = Array.from(showcase.querySelectorAll('[data-stage]'));
+  const panels = Array.from(showcase.querySelectorAll('[data-panel]'));
+  if (!tabs.length || !panels.length) return;
+
+  const activate = (stage, moveFocus) => {
+    tabs.forEach((tab) => {
+      const active = tab.dataset.stage === stage;
+      tab.setAttribute('aria-selected', String(active));
+      tab.tabIndex = active ? 0 : -1;
+      if (active && moveFocus) tab.focus();
+    });
+    panels.forEach((panel) => {
+      panel.hidden = panel.dataset.panel !== stage;
+    });
+  };
+
+  tabs.forEach((tab, idx) => {
+    tab.addEventListener('click', () => activate(tab.dataset.stage, false));
+    tab.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowRight' || e.key === 'ArrowDown') {
+        e.preventDefault();
+        activate(tabs[(idx + 1) % tabs.length].dataset.stage, true);
+      } else if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') {
+        e.preventDefault();
+        activate(tabs[(idx - 1 + tabs.length) % tabs.length].dataset.stage, true);
+      }
+    });
+  });
+});
+
 // One-click copy for CLI commands.
 document.querySelectorAll('.copy-btn').forEach((btn) => {
   btn.addEventListener('click', async () => {

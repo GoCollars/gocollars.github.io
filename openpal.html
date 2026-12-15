@@ -4,14 +4,14 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>OpenPAL Standard · GoCollars</title>
-  <meta name="description" content="OpenPAL v0.1.0: an open, Parquet-first data standard for reproducible pet behavior, sensor, and health research.">
+  <meta name="description" content="OpenPAL v0.1.0 is now on PyPI: an open, Parquet-first data standard and Python toolkit for reproducible pet behavior, sensor, and health research.">
   <link rel="canonical" href="https://gocollars.github.io/openpal.html">
   <link rel="alternate" hreflang="x-default" href="openpal.html">
   <link rel="alternate" hreflang="en" href="openpal.html">
   <link rel="alternate" hreflang="zh-CN" href="openpal-zh.html">
   <link rel="icon" href="demo/assets/favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="site.css">
-  <script defer src="site.js"></script>
+  <link rel="stylesheet" href="site.css?v=openpal-2">
+  <script defer src="site.js?v=openpal-2"></script>
 </head>
 <body>
   <header class="site-nav">
@@ -42,44 +42,367 @@
     <section class="protocol-hero">
       <div class="wrap">
         <div class="protocol-hero-inner">
-          <span class="eyebrow-pill"><i class="dot" aria-hidden="true"></i>OpenPAL v0.1.0 · Open Standard</span>
+          <span class="eyebrow-pill"><i class="dot" aria-hidden="true"></i>OpenPAL v0.1.0 · Live on PyPI</span>
           <h1>Pet data you can<br><em>actually trust.</em></h1>
-          <p class="lead">OpenPAL stands for Open Pet &amp; Animal Longitudinal Data Standard. It connects behavior, sensor readings and health records over time in traceable Parquet tables.</p>
+          <p class="lead">Open Pet &amp; Animal Longitudinal Data Standard — Parquet tables, 18 dataset adapters, and leak-free ML loaders in one Apache-2.0 Python package.</p>
           <div class="actions">
-            <a class="btn btn-primary" download href="OpenPAL-en.md">Download 0.1.0 Spec <span aria-hidden="true">↓</span></a>
-            <a class="btn btn-secondary" href="demo/index.html"><i class="play-dot" aria-hidden="true"></i>Try Behavior Demo</a>
+            <a class="btn btn-primary" href="https://github.com/GoCollars/OpenPAL">OpenPAL on GitHub <span class="arrow" aria-hidden="true">↗</span></a>
+            <a class="btn btn-secondary" href="https://pypi.org/project/openpal/">PyPI · v0.1.0 ↗</a>
+            <a class="btn btn-secondary" download href="OpenPAL-en.md">Spec 0.1.0 ↓</a>
+          </div>
+          <div class="install-pill">
+            <code id="openpal-install-en" data-raw='python -m pip install "openpal[imu]==0.1.0"'><span class="cmd-prompt">$ </span>python -m pip install "openpal[imu]==0.1.0"</code>
+            <button class="copy-btn" type="button" data-copy="openpal-install-en">Copy</button>
           </div>
         </div>
 
         <div class="arch-showcase reveal">
-          <div class="pipeline-row" aria-label="OpenPAL five-stage pipeline">
-            <span class="pipe-step">Raw Data</span>
-            <span class="pipe-arrow" aria-hidden="true">→</span>
-            <span class="pipe-step">OpenPAL ETL</span>
-            <span class="pipe-arrow" aria-hidden="true">→</span>
-            <span class="pipe-step is-core">OpenPAL Package</span>
-            <span class="pipe-arrow" aria-hidden="true">→</span>
-            <span class="pipe-step">Task YAML</span>
-            <span class="pipe-arrow" aria-hidden="true">→</span>
-            <span class="pipe-step">Loader &amp; AI</span>
-          </div>
-          <div class="pkg-grid">
-            <div class="pkg-col">
-              <code>metadata/</code>
-              <p>Manifest, codes and study splits</p>
-              <div class="pkg-files">manifest.json<br>codes.parquet<br>splits.parquet</div>
+          <div class="arch-legend">
+            <div class="arch-head-left">
+              <span class="arch-caption">End-to-end architecture</span>
+              <span class="arch-hint">Click any stage to inspect</span>
             </div>
-            <div class="pkg-col">
-              <code>data/</code>
-              <p>Parquet tables by pet, session, and event</p>
-              <div class="pkg-files">entities.parquet<br>sessions.parquet<br>events/*.parquet<br>reports.parquet</div>
-            </div>
-            <div class="pkg-col">
-              <code>assets/</code>
-              <p>Native IMU streams and audio</p>
-              <div class="pkg-files">index.parquet<br>raw/...</div>
+            <div class="arch-keys" aria-hidden="true">
+              <span class="arch-key"><i class="k-data"></i>Source data</span>
+              <span class="arch-key"><i class="k-pkg"></i>OpenPAL package</span>
+              <span class="arch-key"><i class="k-tool"></i>Python module</span>
+              <span class="arch-key"><i class="k-cfg"></i>Task config</span>
             </div>
           </div>
+
+          <div class="arch-flow" role="tablist" aria-label="Interactive OpenPAL pipeline stages">
+            <button type="button" class="stage-btn flow-node is-raw" id="tab-raw" role="tab" aria-selected="false" aria-controls="panel-raw" tabindex="-1" data-stage="raw">
+              <span class="node-ico" aria-hidden="true">
+                <svg viewBox="0 0 20 20"><path d="M5 3.5h6.5L15 7v9.5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1v-12a1 1 0 0 1 1-1Z"/><path d="M11.5 3.5V7H15"/><path d="M7 11h6M7 14h4"/></svg>
+              </span>
+              <div class="node-body">
+                <span class="node-kind">Source Data</span>
+                <strong>Raw Data</strong>
+                <small>CSV · WAV · IMU</small>
+              </div>
+            </button>
+
+            <div class="flow-edge is-etl">
+              <div class="edge-track">
+                <span class="edge-line" aria-hidden="true"></span>
+                <button type="button" class="stage-btn tool-pill" id="tab-etl" role="tab" aria-selected="false" aria-controls="panel-etl" tabindex="-1" data-stage="etl"><i aria-hidden="true"></i>openpal-etl</button>
+                <span class="edge-line" aria-hidden="true"></span>
+                <span class="edge-head" aria-hidden="true">▸</span>
+              </div>
+              <span class="edge-sub">convert &amp; hash</span>
+            </div>
+
+            <button type="button" class="stage-btn flow-node is-package" id="tab-package" role="tab" aria-selected="true" aria-controls="panel-package" tabindex="0" data-stage="package">
+              <span class="node-ico" aria-hidden="true">
+                <svg viewBox="0 0 20 20"><path d="M10 2.5 16.5 6v8L10 17.5 3.5 14V6L10 2.5Z"/><path d="M10 10 16.5 6M10 10 3.5 6M10 10v7.5"/></svg>
+              </span>
+              <div class="node-body">
+                <span class="node-kind">Standard Package</span>
+                <strong>OpenPAL Package</strong>
+                <small>Parquet · SHA-256</small>
+              </div>
+            </button>
+
+            <div class="flow-config">
+              <button type="button" class="stage-btn config-chip" id="tab-config" role="tab" aria-selected="false" aria-controls="panel-config" tabindex="-1" data-stage="config">
+                <span class="config-ico" aria-hidden="true">
+                  <svg viewBox="0 0 20 20"><path d="M3.5 6h13M3.5 10h13M3.5 14h13"/><circle cx="7" cy="6" r="1.7" fill="currentColor" stroke="none"/><circle cx="13" cy="10" r="1.7" fill="currentColor" stroke="none"/><circle cx="8.5" cy="14" r="1.7" fill="currentColor" stroke="none"/></svg>
+                </span>
+                <div class="config-text">
+                  <span class="config-kind">Config · .yaml</span>
+                  <strong>OpenPAL Task Config</strong>
+                  <small>classes · splits · rules</small>
+                </div>
+              </button>
+              <div class="config-stem" aria-hidden="true"><span>▾</span></div>
+            </div>
+
+            <div class="flow-edge is-loader">
+              <div class="edge-track">
+                <span class="edge-line" aria-hidden="true"></span>
+                <button type="button" class="stage-btn tool-pill" id="tab-loader" role="tab" aria-selected="false" aria-controls="panel-loader" tabindex="-1" data-stage="loader"><i aria-hidden="true"></i>openpal-loader</button>
+                <span class="edge-line" aria-hidden="true"></span>
+                <span class="edge-head" aria-hidden="true">▸</span>
+              </div>
+              <span class="edge-sub">validate &amp; load</span>
+            </div>
+
+            <button type="button" class="stage-btn flow-node is-output" id="tab-output" role="tab" aria-selected="false" aria-controls="panel-output" tabindex="-1" data-stage="output">
+              <span class="node-ico" aria-hidden="true">
+                <svg viewBox="0 0 20 20"><rect x="3.5" y="3.5" width="5.5" height="5.5" rx="1.2"/><rect x="11" y="3.5" width="5.5" height="5.5" rx="1.2"/><rect x="3.5" y="11" width="5.5" height="5.5" rx="1.2"/><rect x="11" y="11" width="5.5" height="5.5" rx="1.2"/></svg>
+              </span>
+              <div class="node-body">
+                <span class="node-kind">Model Input</span>
+                <strong>Training Data</strong>
+                <small>NumPy (X, y)</small>
+              </div>
+            </button>
+          </div>
+
+          <div class="arch-inspector">
+            <div class="arch-panel" id="panel-raw" role="tabpanel" aria-labelledby="tab-raw" data-panel="raw" hidden>
+              <div class="pkg-panel-head">
+                <span class="pkg-panel-tag is-raw">Raw Data · Upstream Inputs</span>
+                <span class="pkg-panel-note">Keep original downloads untouched—18 adapters read heterogeneous layouts directly</span>
+              </div>
+              <div class="pkg-grid">
+                <div class="pkg-col">
+                  <code>DogMove (IMU)</code>
+                  <p>100 Hz 6-axis collar recordings for 45 dogs</p>
+                  <div class="pkg-files">raw/dogmove/<br>├── DogInfo.csv<br>└── DogMoveData_csv_format.zip</div>
+                </div>
+                <div class="pkg-col">
+                  <code>CatMeows (Audio)</code>
+                  <p>8 kHz PCM vocalizations with metadata encoded in filenames</p>
+                  <div class="pkg-files">raw/catmeows/<br>└── dataset.zip<br>&nbsp;&nbsp;&nbsp;&nbsp;└── B_01_EU_FN_A_101.wav</div>
+                </div>
+                <div class="pkg-col">
+                  <code>16 More Layouts</code>
+                  <p>Audio, IMU, clinical sheets &amp; cross-species cohorts</p>
+                  <div class="pkg-files">dogspeak · barkopedia · fsd50k<br>adtb · dunford · gruen · ataxia<br>run `openpal adapters` for all 18</div>
+                </div>
+              </div>
+            </div>
+
+            <div class="arch-panel" id="panel-etl" role="tabpanel" aria-labelledby="tab-etl" data-panel="etl" hidden>
+              <div class="pkg-panel-head">
+                <span class="pkg-panel-tag is-tool">openpal-etl · Lossless Conversion &amp; Hashing</span>
+                <span class="pkg-panel-note">Converts raw files once, pins SHA-256 checksums, and scans duplicates before writing</span>
+              </div>
+              <div class="inspect-split">
+                <div class="inspect-code">
+<pre><span class="c-dim"># Build a verified OpenPAL package from raw DogMove files</span>
+<span class="c-key">openpal build</span> dogmove \
+  --raw raw/dogmove \
+  --out work/dogs \
+  --splits dogmove
+
+<span class="c-ok">✓</span> 45 confirmed dogs (27 train / 9 val / 9 test)
+<span class="c-ok">✓</span> Input SHA-256 &amp; release_id pinned in manifest.json
+<span class="c-ok">✓</span> Signal duplicate scan saved to metadata/duplicates.json</pre>
+                </div>
+                <div class="inspect-cards">
+                  <div class="inspect-item">
+                    <strong>Zero destructive preprocessing</strong>
+                    <p>Native sampling rates, units, and raw waveforms stay intact so future tasks reuse the same package.</p>
+                  </div>
+                  <div class="inspect-item">
+                    <strong>Provenance on every row</strong>
+                    <p>Each record keeps <code>record_id</code> and <code>source_locator</code> back to the exact source file or row.</p>
+                  </div>
+                  <div class="inspect-links">
+                    <a href="https://github.com/GoCollars/OpenPAL/blob/main/packages/openpal-etl/README.md">Adapter guide (18 formats) ↗</a>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="arch-panel" id="panel-package" role="tabpanel" aria-labelledby="tab-package" data-panel="package">
+              <div class="pkg-panel-head">
+                <span class="pkg-panel-tag">Inside OpenPAL Package</span>
+                <span class="pkg-panel-note">Lossless three-directory Parquet layout shared across all datasets</span>
+              </div>
+              <div class="pkg-grid">
+                <div class="pkg-col">
+                  <code>metadata/</code>
+                  <p>Manifest, codes, splits, and duplicate audit</p>
+                  <div class="pkg-files">manifest.json<br>codes.parquet<br>splits.parquet<br>duplicates.json</div>
+                </div>
+                <div class="pkg-col">
+                  <code>data/</code>
+                  <p>Parquet tables by pet, session, and event</p>
+                  <div class="pkg-files">entities.parquet<br>sessions.parquet<br>events/*.parquet<br>reports.parquet</div>
+                </div>
+                <div class="pkg-col">
+                  <code>assets/</code>
+                  <p>Native IMU streams and audio files</p>
+                  <div class="pkg-files">index.parquet<br>raw/...</div>
+                </div>
+              </div>
+            </div>
+
+            <div class="arch-panel" id="panel-config" role="tabpanel" aria-labelledby="tab-config" data-panel="config" hidden>
+              <div class="pkg-panel-head">
+                <span class="pkg-panel-tag is-config">OpenPAL Task Config · tasks/dog_behavior.yaml</span>
+                <span class="pkg-panel-note">Declarative study rules—change windows, classes, or splits without re-running ETL</span>
+              </div>
+              <div class="inspect-split">
+                <div class="inspect-code">
+<pre><span class="c-key">task</span>: dog_behavior_7class
+<span class="c-key">dataset</span>: [dogmove]
+<span class="c-key">input</span>: {modality: imu, location: neck, channels: [ax, ay, az, gx, gy, gz], sampling_rate: 50}
+<span class="c-key">window</span>: {duration_seconds: 2, stride_seconds: 2, output_samples: 96, crop: center}
+<span class="c-key">target</span>: {label: behavior, classes: [Galloping, Lying chest, Sitting, Sniffing, Standing, Trotting, Walking]}
+<span class="c-key">split</span>: {strategy: predefined, group_by: animal_ref}
+<span class="c-key">deduplication</span>: {policy: drop_cross_split_and_conflicts}
+<span class="c-key">normalization</span>: {method: zscore, fit_on: train}</pre>
+                </div>
+                <div class="inspect-cards">
+                  <div class="inspect-item">
+                    <strong>One package, many studies</strong>
+                    <p>Pass a built-in name (<code>dog_behavior</code>, <code>cat_context</code>) or your own custom <code>--task my_task.yaml</code>.</p>
+                  </div>
+                  <div class="inspect-item">
+                    <strong>Anti-leakage rules in config</strong>
+                    <p>Locks animal-level grouping, cross-split duplicate dropping, and train-only normalization before training.</p>
+                  </div>
+                  <div class="inspect-links">
+                    <a href="https://github.com/GoCollars/OpenPAL/blob/main/tasks/dog_behavior.yaml">dog_behavior.yaml ↗</a>
+                    <a href="https://github.com/GoCollars/OpenPAL/blob/main/tasks/cat_context.yaml">cat_context.yaml ↗</a>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="arch-panel" id="panel-loader" role="tabpanel" aria-labelledby="tab-loader" data-panel="loader" hidden>
+              <div class="pkg-panel-head">
+                <span class="pkg-panel-tag is-tool">openpal-loader · Strict Gate &amp; Signal Transform</span>
+                <span class="pkg-panel-note">Applies OpenPAL Task Config on top of the package and blocks leakage automatically</span>
+              </div>
+              <div class="inspect-split">
+                <div class="inspect-code">
+<pre><span class="c-key">from</span> openpal <span class="c-key">import</span> load_dataset
+
+<span class="c-dim"># 1. Validate strict task gate before training</span>
+<span class="c-dim">#    $ openpal validate work/dogs --task dog_behavior --strict</span>
+
+<span class="c-dim"># 2. Load split with polyphase 100→50 Hz resample &amp; train-only z-score</span>
+train = load_dataset(<span class="c-ok">"work/dogs"</span>, <span class="c-ok">"dog_behavior"</span>, <span class="c-ok">"train"</span>)
+window, label = train[0]</pre>
+                </div>
+                <div class="inspect-cards">
+                  <div class="inspect-item">
+                    <strong>Modality-aware loading</strong>
+                    <p>DogMove polyphase-resamples 100→50 Hz and crops center 96 samples; CatMeows streams 8 kHz PCM on demand.</p>
+                  </div>
+                  <div class="inspect-item">
+                    <strong>Train-only statistics</strong>
+                    <p>Channel mean &amp; std (floor <code>1e-6</code>) are estimated exclusively on training windows—never val or test.</p>
+                  </div>
+                  <div class="inspect-links">
+                    <a href="https://github.com/GoCollars/OpenPAL/tree/main/packages/openpal-loader">openpal-loader on GitHub ↗</a>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="arch-panel" id="panel-output" role="tabpanel" aria-labelledby="tab-output" data-panel="output" hidden>
+              <div class="pkg-panel-head">
+                <span class="pkg-panel-tag is-output">Training Data · Model-Ready Arrays &amp; Audit</span>
+                <span class="pkg-panel-note">Ready for PyTorch, JAX, or scikit-learn—with full traceability on every example</span>
+              </div>
+              <div class="inspect-split">
+                <div class="inspect-code">
+<pre><span class="c-key">len</span>(train)             <span class="c-dim"># 16461  (27 train dogs, 7 classes)</span>
+window.shape           <span class="c-dim"># (6, 96)  float32 [ax, ay, az, gx, gy, gz]</span>
+label                  <span class="c-dim"># 6  -> "Walking"</span>
+train.ids[0]           <span class="c-dim"># exact traceable sample identifier</span>
+train.stats            <span class="c-dim"># train-fitted per-channel mean &amp; std</span>
+train.excluded_assets  <span class="c-ok"># audit list of removed duplicates/conflicts</span></pre>
+                </div>
+                <div class="inspect-cards">
+                  <div class="inspect-item">
+                    <strong>DogMove · <code>dog_behavior</code></strong>
+                    <p>16,461 train windows · shape <code>(6, 96)</code> · 7 behaviors · 27 / 9 / 9 animal split.</p>
+                  </div>
+                  <div class="inspect-item">
+                    <strong>CatMeows · <code>cat_context</code></strong>
+                    <p>218 clips · native 8 kHz float32 audio · 3 contexts · 13 / 4 / 4 animal split.</p>
+                  </div>
+                  <div class="inspect-links">
+                    <a href="https://github.com/GoCollars/OpenPAL/blob/main/examples/quickstart.py">Run synthetic quickstart ↗</a>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="band-soft" id="quickstart">
+      <div class="wrap">
+        <div class="section-head reveal">
+          <p class="kicker">Quickstart</p>
+          <h2>Install, validate, and load in minutes.</h2>
+        </div>
+
+        <div class="quickstart-grid">
+          <div class="terminal reveal">
+            <div class="terminal-bar">
+              <div class="terminal-dots" aria-hidden="true"><i></i><i></i><i></i></div>
+              <span class="terminal-title">01 · CLI — Install, build &amp; audit</span>
+              <button class="copy-btn" type="button" data-copy="openpal-cli-en">Copy</button>
+            </div>
+            <pre><code id="openpal-cli-en" data-raw='python -m pip install "openpal[imu]==0.1.0"
+openpal tasks
+openpal build dogmove --raw raw/dogmove --out work/dogs --splits dogmove
+openpal validate work/dogs --task dog_behavior --strict'><span class="cmd-prompt">$ </span>python -m pip install "openpal[imu]==0.1.0"
+<span class="cmd-prompt">$ </span>openpal tasks
+<span class="cmd-prompt">$ </span>openpal build dogmove --raw raw/dogmove --out work/dogs --splits dogmove
+<span class="cmd-prompt">$ </span>openpal validate work/dogs --task dog_behavior --strict</code></pre>
+            <div class="terminal-output" aria-label="Example validation report">
+              OpenPAL 0.1.0 · DogMove (27 / 9 / 9 dogs)<br>
+              Schema / Integrity / Provenance &nbsp;&nbsp;<span class="ok">PASS</span><br>
+              Animal identity &amp; Split leakage &nbsp;&nbsp;<span class="ok">PASS</span><br>
+              Task strict gate (dog_behavior) &nbsp;&nbsp;<span class="ok">PASS</span>
+            </div>
+          </div>
+
+          <div class="terminal reveal">
+            <div class="terminal-bar">
+              <div class="terminal-dots" aria-hidden="true"><i></i><i></i><i></i></div>
+              <span class="terminal-title">02 · Python — Load training tensors</span>
+              <button class="copy-btn" type="button" data-copy="openpal-py-en">Copy</button>
+            </div>
+            <pre><code id="openpal-py-en" data-raw='from openpal import load_dataset
+
+train = load_dataset("work/dogs", "dog_behavior", "train")
+window, label = train[0]
+print(len(train), window.shape)  # 16461 (6, 96)'>from openpal import load_dataset
+
+train = load_dataset("work/dogs", "dog_behavior", "train")
+window, label = train[0]
+print(len(train), window.shape)  # 16461 (6, 96)</code></pre>
+            <div class="terminal-output" aria-label="Python loader summary">
+              DogMove (<code>dog_behavior</code>) · 16,461 IMU windows · shape <code>(6, 96)</code><br>
+              CatMeows (<code>cat_context</code>) · 218 audio clips · 13 / 4 / 4 cats<br>
+              Inspect excluded duplicates via <code>train.excluded_assets</code>
+            </div>
+          </div>
+        </div>
+
+        <div class="quickstart-note reveal">
+          <span>Python 3.11+ · Audio-only install: <code>pip install openpal</code> · List all 18 adapters: <code>openpal adapters</code></span>
+          <a href="https://github.com/GoCollars/OpenPAL/blob/main/examples/quickstart.py">Try synthetic quickstart (no download needed) ↗</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="band-light" id="repository">
+      <div class="wrap">
+        <div class="section-head reveal">
+          <p class="kicker">GitHub Repository</p>
+          <h2>Explore the OpenPAL codebase.</h2>
+        </div>
+
+        <div class="repo-grid">
+          <a class="repo-card reveal" href="https://github.com/GoCollars/OpenPAL/tree/main/packages/openpal">
+            <div class="repo-head"><code>openpal</code><span class="ext" aria-hidden="true">↗</span></div>
+            <p>Unified PyPI package exporting <code>Package</code>, <code>build</code>, and <code>load_dataset</code>.</p>
+          </a>
+          <a class="repo-card reveal" href="https://github.com/GoCollars/OpenPAL/tree/main/packages/openpal-core">
+            <div class="repo-head"><code>openpal-core</code><span class="ext" aria-hidden="true">↗</span></div>
+            <p>Schema checks, tiered validation, duplicate detection, and multi-package unions.</p>
+          </a>
+          <a class="repo-card reveal" href="https://github.com/GoCollars/OpenPAL/tree/main/packages/openpal-etl">
+            <div class="repo-head"><code>openpal-etl</code><span class="ext" aria-hidden="true">↗</span></div>
+            <p>18 registered dataset adapters with SHA-256 provenance tracking.</p>
+          </a>
+          <a class="repo-card reveal" href="https://github.com/GoCollars/OpenPAL/tree/main/packages/openpal-loader">
+            <div class="repo-head"><code>openpal-loader</code><span class="ext" aria-hidden="true">↗</span></div>
+            <p>Task-driven resampling, windowing, train-only normalization, and NumPy output.</p>
+          </a>
         </div>
       </div>
     </section>
@@ -125,8 +448,11 @@
           <div class="case-copy">
             <p class="kicker">Real-World Proof</p>
             <h2>Which cat wore the tracker?</h2>
-            <p>In the UK Pet Cat GPS dataset, fixes and collar logs live in separate tables. We matched each fix by tracker ID and deployment window. All 18,215 fixes mapped to exactly one of 101 cats.</p>
-            <a class="inline-link" href="https://github.com/rfordatascience/tidytuesday/tree/main/data/2023/2023-01-31">Inspect source data <span aria-hidden="true">↗</span></a>
+            <p>In the UK Pet Cat GPS dataset, fixes and collar logs live in separate tables. We matched each fix by tracker ID and deployment window—linking all 18,215 fixes to 101 cats with zero conflicts.</p>
+            <div class="resource-links">
+              <a href="https://github.com/rfordatascience/tidytuesday/tree/main/data/2023/2023-01-31">Inspect source data ↗</a>
+              <a href="https://github.com/GoCollars/OpenPAL/blob/main/docs/format.md">Format guide ↗</a>
+            </div>
           </div>
           <div class="stat-grid" aria-label="UK Pet Cat GPS linking validation summary">
             <div class="stat-tile is-accent">
@@ -150,42 +476,7 @@
       </div>
     </section>
 
-    <section class="band-soft">
-      <div class="wrap methods-grid">
-        <div class="methods-copy reveal">
-          <p class="kicker">Command line</p>
-          <h2>From DogMove files to a validated package.</h2>
-          <p>Our DogMove example assigns 27 dogs to training, 9 to validation and 9 to testing. Use Python 3.11 or newer. Place DogInfo.csv and DogMoveData_csv_format.zip in <code>raw/dogmove/</code> to reproduce our split.</p>
-          <div class="resource-links">
-            <a href="https://pypi.org/project/openpal/">OpenPAL · PyPI ↗</a>
-            <a href="https://github.com/GoCollars/OpenPAL#readme">Installation and quickstart ↗</a>
-            <a href="https://doi.org/10.1016/j.dib.2022.107822">DogMove paper ↗</a>
-            <a href="demo/index.html">View waveforms &amp; CSVs →</a>
-          </div>
-        </div>
-
-        <div class="terminal reveal">
-          <div class="terminal-bar">
-            <div class="terminal-dots" aria-hidden="true"><i></i><i></i><i></i></div>
-            <span class="terminal-title">openpal · CLI</span>
-            <button class="copy-btn" type="button" data-copy="openpal-cli-en">Copy</button>
-          </div>
-          <pre><code id="openpal-cli-en" data-raw="python -m pip install &quot;openpal[imu]==0.1.0&quot;
-openpal build dogmove --raw raw/dogmove --out work/dogs --splits dogmove
-openpal validate work/dogs --task dog_behavior --strict"><span class="cmd-prompt">$ </span>python -m pip install &quot;openpal[imu]==0.1.0&quot;
-<span class="cmd-prompt">$ </span>openpal build dogmove --raw raw/dogmove --out work/dogs --splits dogmove
-<span class="cmd-prompt">$ </span>openpal validate work/dogs --task dog_behavior --strict</code></pre>
-          <div class="terminal-output" aria-label="Example validation report">
-            OpenPAL · DogMove · Validation summary<br>
-            Schema / Integrity / Provenance &nbsp;&nbsp;<span class="ok">PASS</span><br>
-            Animal identity &amp; Split leakage &nbsp;&nbsp;<span class="ok">PASS</span><br>
-            Task strict gate (dog_behavior) &nbsp;&nbsp;<span class="ok">PASS</span>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <section class="band-light" id="collaborate">
+    <section class="band-soft" id="collaborate">
       <div class="wrap">
         <div class="invite-card reveal">
           <div class="invite-copy">
@@ -194,7 +485,7 @@ openpal validate work/dogs --task dog_behavior --strict"><span class="cmd-prompt
             <p>Contribute an adapter, refine the spec, or test OpenPAL on your own cohort.</p>
           </div>
           <div class="invite-actions">
-            <a class="btn btn-primary" href="https://github.com/GoCollars/gocollars.github.io/issues/new?title=%5BResearch+collaboration%5D+&amp;body=Research+question%0A%0AMethods+or+public+resources%0A%0AProposed+collaboration%0A%0APlease+include+only+information+suitable+for+public+discussion.">Propose on GitHub <span class="arrow" aria-hidden="true">↗</span></a>
+            <a class="btn btn-primary" href="https://github.com/GoCollars/OpenPAL/issues/new">Open an issue on GitHub <span class="arrow" aria-hidden="true">↗</span></a>
           </div>
         </div>
       </div>
@@ -218,8 +509,9 @@ openpal validate work/dogs --task dog_behavior --strict"><span class="cmd-prompt
       <div class="footer-links">
         <a href="index.html">Home</a>
         <a href="demo/index.html">Behavior Demo</a>
+        <a href="https://pypi.org/project/openpal/">PyPI ↗</a>
         <a href="openpal-zh.html" lang="zh-CN" hreflang="zh-CN">中文</a>
-        <a href="https://github.com/GoCollars">GitHub ↗</a>
+        <a href="https://github.com/GoCollars/OpenPAL">GitHub ↗</a>
       </div>
     </div>
   </footer>
