@@ -154,9 +154,10 @@
       <div class="wrap methods-grid">
         <div class="methods-copy reveal">
           <p class="kicker">Command line</p>
-          <h2>Build and audit in two commands.</h2>
-          <p>Our DogMove example assigns 27 dogs to training, 9 to validation and 9 to testing. Install OpenPAL and place DogInfo.csv and DogMoveData_csv_format.zip in <code>raw/dogmove/</code> to reproduce our split.</p>
+          <h2>From DogMove files to a validated package.</h2>
+          <p>Our DogMove example assigns 27 dogs to training, 9 to validation and 9 to testing. Use Python 3.11 or newer. Place DogInfo.csv and DogMoveData_csv_format.zip in <code>raw/dogmove/</code> to reproduce our split.</p>
           <div class="resource-links">
+            <a href="https://pypi.org/project/openpal/">OpenPAL · PyPI ↗</a>
             <a href="https://github.com/GoCollars/OpenPAL#readme">Installation and quickstart ↗</a>
             <a href="https://doi.org/10.1016/j.dib.2022.107822">DogMove paper ↗</a>
             <a href="demo/index.html">View waveforms &amp; CSVs →</a>
@@ -169,8 +170,10 @@
             <span class="terminal-title">openpal · CLI</span>
             <button class="copy-btn" type="button" data-copy="openpal-cli-en">Copy</button>
           </div>
-          <pre><code id="openpal-cli-en" data-raw="openpal build dogmove --raw raw/dogmove --out work/dogs --splits dogmove
-openpal validate work/dogs --task dog_behavior --strict"><span class="cmd-prompt">$ </span>openpal build dogmove --raw raw/dogmove --out work/dogs --splits dogmove
+          <pre><code id="openpal-cli-en" data-raw="python -m pip install &quot;openpal[imu]==0.1.0&quot;
+openpal build dogmove --raw raw/dogmove --out work/dogs --splits dogmove
+openpal validate work/dogs --task dog_behavior --strict"><span class="cmd-prompt">$ </span>python -m pip install &quot;openpal[imu]==0.1.0&quot;
+<span class="cmd-prompt">$ </span>openpal build dogmove --raw raw/dogmove --out work/dogs --splits dogmove
 <span class="cmd-prompt">$ </span>openpal validate work/dogs --task dog_behavior --strict</code></pre>
           <div class="terminal-output" aria-label="Example validation report">
             OpenPAL · DogMove · Validation summary<br>

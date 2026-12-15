@@ -6,6 +6,13 @@ OpenPAL 让不同团队能追溯一条记录的来源、解释它的标签，并
 
 [OpenPAL 代码仓库](https://github.com/GoCollars/OpenPAL/blob/main/README.zh-CN.md)提供命令行工具、两个内置任务和合成音频示例。代码采用 Apache-2.0 许可，数据集沿用各自的条款。
 
+在 Python 3.11 或更高版本中安装 [OpenPAL](https://pypi.org/project/openpal/)，然后查看内置任务。
+
+```bash
+python -m pip install "openpal[imu]==0.1.0"
+openpal tasks
+```
+
 ## 数据包
 
 从 `metadata/manifest.json` 开始。清单记录上游来源、输入文件的 SHA-256、包内文件、表结构、覆盖范围、访问条件和条款。发布 ID 对剔除自身 ID 后、按键排序的 JSON 清单计算 SHA-256。验证发布真实性时需从另一个可信渠道取得预期 ID。文件重新编码可能改变 ID。

@@ -6,6 +6,13 @@
 
 The [OpenPAL repository](https://github.com/GoCollars/OpenPAL#readme) contains the CLI, two built-in tasks and a quickstart with synthetic audio. The code is licensed under Apache-2.0. Each dataset retains its own terms.
 
+Install [OpenPAL](https://pypi.org/project/openpal/) with Python 3.11 or newer and list the built-in tasks.
+
+```bash
+python -m pip install "openpal[imu]==0.1.0"
+openpal tasks
+```
+
 ## Package
 
 Open `metadata/manifest.json` first. A release pins its upstream sources, input SHA-256 checksums, files, table schemas, coverage, access and terms. The release ID is the SHA-256 of the sorted JSON manifest without the ID itself. Verify the expected ID separately when authenticating a release. Re-encoding files can change this ID.

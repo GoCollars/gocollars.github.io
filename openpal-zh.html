@@ -155,8 +155,9 @@
         <div class="methods-copy reveal">
           <p class="kicker">命令行示例</p>
           <h2>构建数据包，校验研究任务。</h2>
-          <p>我们用 DogMove 演示如何按犬只划分训练、验证和测试集，分别包含 27、9 和 9 只犬。安装 OpenPAL 后，把 DogInfo.csv 和 DogMoveData_csv_format.zip 放到 <code>raw/dogmove/</code>，即可复现团队制定的划分。</p>
+          <p>我们用 DogMove 演示如何按犬只划分训练、验证和测试集，分别包含 27、9 和 9 只犬。请使用 Python 3.11 或更高版本。把 DogInfo.csv 和 DogMoveData_csv_format.zip 放到 <code>raw/dogmove/</code>，即可复现团队制定的划分。</p>
           <div class="resource-links">
+            <a href="https://pypi.org/project/openpal/">OpenPAL · PyPI ↗</a>
             <a href="https://github.com/GoCollars/OpenPAL/blob/main/README.zh-CN.md">安装与快速入门 ↗</a>
             <a href="https://doi.org/10.1016/j.dib.2022.107822">DogMove 论文 ↗</a>
             <a href="demo/zh.html">查看波形与样本 →</a>
@@ -169,8 +170,10 @@
             <span class="terminal-title">openpal · CLI</span>
             <button class="copy-btn" type="button" data-copy="openpal-cli-zh">复制</button>
           </div>
-          <pre><code id="openpal-cli-zh" data-raw="openpal build dogmove --raw raw/dogmove --out work/dogs --splits dogmove
-openpal validate work/dogs --task dog_behavior --strict"><span class="cmd-prompt">$ </span>openpal build dogmove --raw raw/dogmove --out work/dogs --splits dogmove
+          <pre><code id="openpal-cli-zh" data-raw="python -m pip install &quot;openpal[imu]==0.1.0&quot;
+openpal build dogmove --raw raw/dogmove --out work/dogs --splits dogmove
+openpal validate work/dogs --task dog_behavior --strict"><span class="cmd-prompt">$ </span>python -m pip install &quot;openpal[imu]==0.1.0&quot;
+<span class="cmd-prompt">$ </span>openpal build dogmove --raw raw/dogmove --out work/dogs --splits dogmove
 <span class="cmd-prompt">$ </span>openpal validate work/dogs --task dog_behavior --strict</code></pre>
           <div class="terminal-output" aria-label="校验输出示例">
             OpenPAL · DogMove · 校验摘要<br>
