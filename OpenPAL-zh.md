@@ -1,10 +1,10 @@
 # OpenPAL 0.1.0 数据包与任务规则
 
-OpenPAL 让不同团队能追溯一条记录的来源、解释它的标签，并核验它与动物的关系。本文与 [English version](OpenPAL-en.md) 对应。欢迎在 [GoCollars GitHub](https://github.com/GoCollars/gocollars.github.io/issues/new) 提议新的数据适配器、补充字段或复现实验。
+OpenPAL 让不同团队能追溯一条记录的来源、解释它的标签，并核验它与动物的关系。本文与 [English version](OpenPAL-en.md) 对应。欢迎在 [GoCollars GitHub](https://github.com/GoCollars/OpenPAL/issues/new) 提议新的数据适配器、补充字段或复现实验。
 
 **宠物与动物纵向数据开放标准 · Open Pet & Animal Longitudinal Data Standard**
 
-本规范已公开。下文命令展示团队当前的研究实现，软件和任务文件尚未公开发布。
+[OpenPAL 代码仓库](https://github.com/GoCollars/OpenPAL/blob/main/README.zh-CN.md)提供命令行工具、两个内置任务和合成音频示例。代码采用 Apache-2.0 许可，数据集沿用各自的条款。
 
 ## 数据包
 
@@ -34,7 +34,7 @@ OpenPAL 让不同团队能追溯一条记录的来源、解释它的标签，并
 
 ## 研究任务
 
-任务 YAML 规定有序类别、输入和评测划分。训练前执行 `openpal validate PACKAGE --task FILE --strict`。跨集合或冲突组中的所有资产都会剔除。剔除后若指定集合为空或动物名册不完整，任务校验失败。还需检查提取后的类别和窗口覆盖范围。
+任务 YAML 规定有序类别、输入和评测划分。执行 `openpal tasks` 查看任务及分组名单。训练前执行 `openpal validate PACKAGE --task TASK --strict`，其中 `TASK` 可以是 `dog_behavior`、`cat_context` 或 YAML 文件路径。跨集合或冲突组中的所有资产都会剔除。剔除后若指定集合为空或动物名册不完整，任务校验失败。还需检查提取后的类别和窗口覆盖范围。
 
 - [DogMove](https://doi.org/10.1016/j.dib.2022.107822) 按轴名和源列顺序读入 100 Hz 颈部信号。两秒窗口内每个采样点须恰有一个目标行为且全窗一致。多相滤波降至 50 Hz，裁取中间 96 个采样点。通道均值及标准差只用训练窗估算，标准差下限为 1e-6。
 - [CatMeows](https://zenodo.org/records/4008297) 将原始 8 kHz 有符号 16 位 PCM 转成 float32 并除以 32768。预测目标为录制情境。波形输入排除文件名、主人编码和动物 ID。跨包训练要求采样率、目标语义、类别和已核验名册兼容。

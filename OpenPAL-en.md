@@ -1,10 +1,10 @@
 # OpenPAL 0.1.0 data and task rules
 
-[中文版](OpenPAL-zh.md) · [Suggest a new adapter, field or replication study](https://github.com/GoCollars/gocollars.github.io/issues/new)
+[中文版](OpenPAL-zh.md) · [Suggest a new adapter, field or replication study](https://github.com/GoCollars/OpenPAL/issues/new)
 
 **Open Pet & Animal Longitudinal Data Standard**
 
-This specification is public. The CLI commands describe the current research implementation. The software and task files have not been released.
+The [OpenPAL repository](https://github.com/GoCollars/OpenPAL#readme) contains the CLI, two built-in tasks and a quickstart with synthetic audio. The code is licensed under Apache-2.0. Each dataset retains its own terms.
 
 ## Package
 
@@ -34,7 +34,7 @@ Other source fields retain their upstream definitions unless transformed by the 
 
 ## Task
 
-The two examples in `tasks/` define ordered classes, inputs and the canonical split. Pass the YAML path to `openpal validate PACKAGE --task FILE --strict` before training. The current policy removes every asset in a cross-split or conflicting group. The task fails if this empties a declared partition or the animal roster is incomplete. Inspect `excluded_assets` for affected records. Check actual class and window coverage after extraction.
+Run `openpal tasks` to list the built-in tasks and split rosters. Use `openpal validate PACKAGE --task TASK --strict` before training. Choose `dog_behavior`, `cat_context` or a YAML path. The current policy removes every asset in a cross-split or conflicting group. The task fails if this empties a declared partition or the animal roster is incomplete. Inspect `excluded_assets` for affected records. Check actual class and window coverage after extraction.
 
 - DogMove uses a 100 Hz neck signal in source column order by axis name. Each two-second window must have exactly one of the declared behaviors at every sample and that label must stay constant. Other annotations remain available. A polyphase filter reduces the rate to 50 Hz, then the loader crops the central 96 samples. It fits channel means and standard deviations on training windows and uses a standard deviation floor of 1e-6.
 - CatMeows reads native 8 kHz signed 16-bit PCM into float32 and divides by 32768. Context is the target. Filenames, owner codes and IDs never enter the waveform. Multi-package audio requires matching rate, target semantics, classes and confirmed rosters.

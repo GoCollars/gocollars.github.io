@@ -33,7 +33,7 @@
       </nav>
       <div class="nav-tools">
         <a href="openpal.html" class="lang-switch switch" lang="en" hreflang="en">English</a>
-        <a class="git-pill" href="https://github.com/GoCollars">GitHub ↗</a>
+        <a class="git-pill" href="https://github.com/GoCollars/OpenPAL">OpenPAL GitHub ↗</a>
       </div>
     </div>
   </header>
@@ -153,10 +153,11 @@
     <section class="band-soft">
       <div class="wrap methods-grid">
         <div class="methods-copy reveal">
-          <p class="kicker">命令行预览</p>
+          <p class="kicker">命令行示例</p>
           <h2>构建数据包，校验研究任务。</h2>
-          <p>我们用 DogMove 演示如何按犬只划分训练、验证和测试集，分别包含 27、9 和 9 只犬。这套划分由 OpenPAL 团队制定。命令行工具和任务文件尚未公开发布。</p>
+          <p>我们用 DogMove 演示如何按犬只划分训练、验证和测试集，分别包含 27、9 和 9 只犬。安装 OpenPAL 后，把 DogInfo.csv 和 DogMoveData_csv_format.zip 放到 <code>raw/dogmove/</code>，即可复现团队制定的划分。</p>
           <div class="resource-links">
+            <a href="https://github.com/GoCollars/OpenPAL/blob/main/README.zh-CN.md">安装与快速入门 ↗</a>
             <a href="https://doi.org/10.1016/j.dib.2022.107822">DogMove 论文 ↗</a>
             <a href="demo/zh.html">查看波形与样本 →</a>
           </div>
@@ -168,9 +169,9 @@
             <span class="terminal-title">openpal · CLI</span>
             <button class="copy-btn" type="button" data-copy="openpal-cli-zh">复制</button>
           </div>
-          <pre><code id="openpal-cli-zh" data-raw="openpal build dogmove --raw raw/dogmove --out work/dogs --splits tasks/dogmove_split.json
-openpal validate work/dogs --task tasks/dog_behavior.yaml --strict"><span class="cmd-prompt">$ </span>openpal build dogmove --raw raw/dogmove --out work/dogs --splits tasks/dogmove_split.json
-<span class="cmd-prompt">$ </span>openpal validate work/dogs --task tasks/dog_behavior.yaml --strict</code></pre>
+          <pre><code id="openpal-cli-zh" data-raw="openpal build dogmove --raw raw/dogmove --out work/dogs --splits dogmove
+openpal validate work/dogs --task dog_behavior --strict"><span class="cmd-prompt">$ </span>openpal build dogmove --raw raw/dogmove --out work/dogs --splits dogmove
+<span class="cmd-prompt">$ </span>openpal validate work/dogs --task dog_behavior --strict</code></pre>
           <div class="terminal-output" aria-label="校验输出示例">
             OpenPAL · DogMove · 校验摘要<br>
             Schema / Integrity / Provenance &nbsp;&nbsp;<span class="ok">PASS</span><br>

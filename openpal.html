@@ -33,7 +33,7 @@
       </nav>
       <div class="nav-tools">
         <a href="openpal-zh.html" class="lang-switch switch" lang="zh-CN" hreflang="zh-CN">中文</a>
-        <a class="git-pill" href="https://github.com/GoCollars">GitHub ↗</a>
+        <a class="git-pill" href="https://github.com/GoCollars/OpenPAL">OpenPAL GitHub ↗</a>
       </div>
     </div>
   </header>
@@ -153,10 +153,11 @@
     <section class="band-soft">
       <div class="wrap methods-grid">
         <div class="methods-copy reveal">
-          <p class="kicker">CLI preview</p>
+          <p class="kicker">Command line</p>
           <h2>Build and audit in two commands.</h2>
-          <p>Our DogMove example assigns 27 dogs to training, 9 to validation and 9 to testing. The OpenPAL team defined this split. The CLI and task files are not yet publicly available.</p>
+          <p>Our DogMove example assigns 27 dogs to training, 9 to validation and 9 to testing. Install OpenPAL and place DogInfo.csv and DogMoveData_csv_format.zip in <code>raw/dogmove/</code> to reproduce our split.</p>
           <div class="resource-links">
+            <a href="https://github.com/GoCollars/OpenPAL#readme">Installation and quickstart ↗</a>
             <a href="https://doi.org/10.1016/j.dib.2022.107822">DogMove paper ↗</a>
             <a href="demo/index.html">View waveforms &amp; CSVs →</a>
           </div>
@@ -168,9 +169,9 @@
             <span class="terminal-title">openpal · CLI</span>
             <button class="copy-btn" type="button" data-copy="openpal-cli-en">Copy</button>
           </div>
-          <pre><code id="openpal-cli-en" data-raw="openpal build dogmove --raw raw/dogmove --out work/dogs --splits tasks/dogmove_split.json
-openpal validate work/dogs --task tasks/dog_behavior.yaml --strict"><span class="cmd-prompt">$ </span>openpal build dogmove --raw raw/dogmove --out work/dogs --splits tasks/dogmove_split.json
-<span class="cmd-prompt">$ </span>openpal validate work/dogs --task tasks/dog_behavior.yaml --strict</code></pre>
+          <pre><code id="openpal-cli-en" data-raw="openpal build dogmove --raw raw/dogmove --out work/dogs --splits dogmove
+openpal validate work/dogs --task dog_behavior --strict"><span class="cmd-prompt">$ </span>openpal build dogmove --raw raw/dogmove --out work/dogs --splits dogmove
+<span class="cmd-prompt">$ </span>openpal validate work/dogs --task dog_behavior --strict</code></pre>
           <div class="terminal-output" aria-label="Example validation report">
             OpenPAL · DogMove · Validation summary<br>
             Schema / Integrity / Provenance &nbsp;&nbsp;<span class="ok">PASS</span><br>
