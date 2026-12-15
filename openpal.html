@@ -1,0 +1,223 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>OpenPAL Standard · GoCollars</title>
+  <meta name="description" content="OpenPAL v0.1.0: an open, Parquet-first data standard for reproducible pet behavior, sensor, and health research.">
+  <link rel="canonical" href="https://gocollars.github.io/openpal.html">
+  <link rel="alternate" hreflang="x-default" href="openpal.html">
+  <link rel="alternate" hreflang="en" href="openpal.html">
+  <link rel="alternate" hreflang="zh-CN" href="openpal-zh.html">
+  <link rel="icon" href="demo/assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="site.css">
+  <script defer src="site.js"></script>
+</head>
+<body>
+  <header class="site-nav">
+    <div class="wrap nav-inner">
+      <a class="brand" href="index.html">
+        <svg viewBox="0 0 32 32" aria-hidden="true">
+          <rect x="3" y="3" width="11" height="11" rx="5.5" fill="#4285f4"/>
+          <rect x="18" y="3" width="11" height="11" rx="5.5" fill="#fbbc04"/>
+          <rect x="3" y="18" width="11" height="11" rx="5.5" fill="#ea5939"/>
+          <path d="M23.5 18a5.5 5.5 0 0 1 0 11H18v-5.5a5.5 5.5 0 0 1 5.5-5.5" fill="#34a879"/>
+        </svg>
+        <span>GoCollars</span>
+      </a>
+      <nav class="nav-links" aria-label="Main navigation">
+        <a href="index.html#products">Platform</a>
+        <a href="openpal.html" aria-current="page">OpenPAL</a>
+        <a href="demo/index.html">Behavior Demo</a>
+        <a href="#collaborate">Collaborate</a>
+      </nav>
+      <div class="nav-tools">
+        <a href="openpal-zh.html" class="lang-switch switch" lang="zh-CN" hreflang="zh-CN">中文</a>
+        <a class="git-pill" href="https://github.com/GoCollars">GitHub ↗</a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="protocol-hero">
+      <div class="wrap">
+        <div class="protocol-hero-inner">
+          <span class="eyebrow-pill"><i class="dot" aria-hidden="true"></i>OpenPAL v0.1.0 · Open Standard</span>
+          <h1>Pet data you can<br><em>actually trust.</em></h1>
+          <p class="lead">OpenPAL stands for Open Pet &amp; Animal Longitudinal Data Standard. It connects behavior, sensor readings and health records over time in traceable Parquet tables.</p>
+          <div class="actions">
+            <a class="btn btn-primary" download href="OpenPAL-en.md">Download 0.1.0 Spec <span aria-hidden="true">↓</span></a>
+            <a class="btn btn-secondary" href="demo/index.html"><i class="play-dot" aria-hidden="true"></i>Try Behavior Demo</a>
+          </div>
+        </div>
+
+        <div class="arch-showcase reveal">
+          <div class="pipeline-row" aria-label="OpenPAL five-stage pipeline">
+            <span class="pipe-step">Raw Data</span>
+            <span class="pipe-arrow" aria-hidden="true">→</span>
+            <span class="pipe-step">OpenPAL ETL</span>
+            <span class="pipe-arrow" aria-hidden="true">→</span>
+            <span class="pipe-step is-core">OpenPAL Package</span>
+            <span class="pipe-arrow" aria-hidden="true">→</span>
+            <span class="pipe-step">Task YAML</span>
+            <span class="pipe-arrow" aria-hidden="true">→</span>
+            <span class="pipe-step">Loader &amp; AI</span>
+          </div>
+          <div class="pkg-grid">
+            <div class="pkg-col">
+              <code>metadata/</code>
+              <p>Manifest, codes and study splits</p>
+              <div class="pkg-files">manifest.json<br>codes.parquet<br>splits.parquet</div>
+            </div>
+            <div class="pkg-col">
+              <code>data/</code>
+              <p>Parquet tables by pet, session, and event</p>
+              <div class="pkg-files">entities.parquet<br>sessions.parquet<br>events/*.parquet<br>reports.parquet</div>
+            </div>
+            <div class="pkg-col">
+              <code>assets/</code>
+              <p>Native IMU streams and audio</p>
+              <div class="pkg-files">index.parquet<br>raw/...</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="band-soft">
+      <div class="wrap">
+        <div class="section-head reveal">
+          <p class="kicker">Core Guarantees</p>
+          <h2>Four rules that keep pet AI honest.</h2>
+        </div>
+
+        <div class="rules-grid">
+          <article class="rule-card reveal">
+            <div class="rule-num">01 · PROVENANCE</div>
+            <h3>Trace every record</h3>
+            <p>Manifests lock versions, terms, and SHA-256 hashes back to the original file.</p>
+          </article>
+
+          <article class="rule-card reveal">
+            <div class="rule-num">02 · SIGNAL FIDELITY</div>
+            <h3>Keep raw signals intact</h3>
+            <p>Native rates and units stay untouched; context labels never pose as diagnoses.</p>
+          </article>
+
+          <article class="rule-card reveal">
+            <div class="rule-num">03 · VERIFIED IDENTITY</div>
+            <h3>Verify pet identity</h3>
+            <p>Link observations only with proven IDs or tracker logs—never by guesswork.</p>
+          </article>
+
+          <article class="rule-card reveal">
+            <div class="rule-num">04 · LEAKAGE &amp; TERMS</div>
+            <h3>Catch leakage early</h3>
+            <p>Audit duplicate clips, label conflicts, and licenses before training begins.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="band-light">
+      <div class="wrap">
+        <div class="case-card reveal">
+          <div class="case-copy">
+            <p class="kicker">Real-World Proof</p>
+            <h2>Which cat wore the tracker?</h2>
+            <p>In the UK Pet Cat GPS dataset, fixes and collar logs live in separate tables. We matched each fix by tracker ID and deployment window. All 18,215 fixes mapped to exactly one of 101 cats.</p>
+            <a class="inline-link" href="https://github.com/rfordatascience/tidytuesday/tree/main/data/2023/2023-01-31">Inspect source data <span aria-hidden="true">↗</span></a>
+          </div>
+          <div class="stat-grid" aria-label="UK Pet Cat GPS linking validation summary">
+            <div class="stat-tile is-accent">
+              <strong>18,215</strong>
+              <span>GPS fixes</span>
+            </div>
+            <div class="stat-tile">
+              <strong>101</strong>
+              <span>Verified cats</span>
+            </div>
+            <div class="stat-tile">
+              <strong>100%</strong>
+              <span>Unique match</span>
+            </div>
+            <div class="stat-tile">
+              <strong>0</strong>
+              <span>Conflicts</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="band-soft">
+      <div class="wrap methods-grid">
+        <div class="methods-copy reveal">
+          <p class="kicker">CLI preview</p>
+          <h2>Build and audit in two commands.</h2>
+          <p>Our DogMove example assigns 27 dogs to training, 9 to validation and 9 to testing. The OpenPAL team defined this split. The CLI and task files are not yet publicly available.</p>
+          <div class="resource-links">
+            <a href="https://doi.org/10.1016/j.dib.2022.107822">DogMove paper ↗</a>
+            <a href="demo/index.html">View waveforms &amp; CSVs →</a>
+          </div>
+        </div>
+
+        <div class="terminal reveal">
+          <div class="terminal-bar">
+            <div class="terminal-dots" aria-hidden="true"><i></i><i></i><i></i></div>
+            <span class="terminal-title">openpal · CLI</span>
+            <button class="copy-btn" type="button" data-copy="openpal-cli-en">Copy</button>
+          </div>
+          <pre><code id="openpal-cli-en" data-raw="openpal build dogmove --raw raw/dogmove --out work/dogs --splits tasks/dogmove_split.json
+openpal validate work/dogs --task tasks/dog_behavior.yaml --strict"><span class="cmd-prompt">$ </span>openpal build dogmove --raw raw/dogmove --out work/dogs --splits tasks/dogmove_split.json
+<span class="cmd-prompt">$ </span>openpal validate work/dogs --task tasks/dog_behavior.yaml --strict</code></pre>
+          <div class="terminal-output" aria-label="Example validation report">
+            OpenPAL · DogMove · Validation summary<br>
+            Schema / Integrity / Provenance &nbsp;&nbsp;<span class="ok">PASS</span><br>
+            Animal identity &amp; Split leakage &nbsp;&nbsp;<span class="ok">PASS</span><br>
+            Task strict gate (dog_behavior) &nbsp;&nbsp;<span class="ok">PASS</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="band-light" id="collaborate">
+      <div class="wrap">
+        <div class="invite-card reveal">
+          <div class="invite-copy">
+            <p class="kicker">Collaborate</p>
+            <h2>Help shape OpenPAL.</h2>
+            <p>Contribute an adapter, refine the spec, or test OpenPAL on your own cohort.</p>
+          </div>
+          <div class="invite-actions">
+            <a class="btn btn-primary" href="https://github.com/GoCollars/gocollars.github.io/issues/new?title=%5BResearch+collaboration%5D+&amp;body=Research+question%0A%0AMethods+or+public+resources%0A%0AProposed+collaboration%0A%0APlease+include+only+information+suitable+for+public+discussion.">Propose on GitHub <span class="arrow" aria-hidden="true">↗</span></a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <div class="footer-left">
+        <a class="brand" href="index.html">
+          <svg viewBox="0 0 32 32" aria-hidden="true">
+            <rect x="3" y="3" width="11" height="11" rx="5.5" fill="#4285f4"/>
+            <rect x="18" y="3" width="11" height="11" rx="5.5" fill="#fbbc04"/>
+            <rect x="3" y="18" width="11" height="11" rx="5.5" fill="#ea5939"/>
+            <path d="M23.5 18a5.5 5.5 0 0 1 0 11H18v-5.5a5.5 5.5 0 0 1 5.5-5.5" fill="#34a879"/>
+          </svg>
+          <span>GoCollars</span>
+        </a>
+        <span>Pet tech &amp; open data</span>
+      </div>
+      <div class="footer-links">
+        <a href="index.html">Home</a>
+        <a href="demo/index.html">Behavior Demo</a>
+        <a href="openpal-zh.html" lang="zh-CN" hreflang="zh-CN">中文</a>
+        <a href="https://github.com/GoCollars">GitHub ↗</a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>
