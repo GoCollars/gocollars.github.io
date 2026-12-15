@@ -1,7 +1,7 @@
 'use strict';
 
 const $ = id => document.getElementById(id);
-const labels = {'Rest':'静息','Locomotion':'移动','Feed':'进食','Galloping':'疾跑','Lying chest':'俯卧','Sitting':'坐姿','Sniffing':'嗅闻','Standing':'站立','Trotting':'小跑','Walking':'行走'};
+const labels = {'Rest':uiText('静息', 'Resting'),'Locomotion':uiText('移动', 'Moving'),'Feed':uiText('进食', 'Eating'),'Galloping':uiText('疾跑', 'Galloping'),'Lying chest':uiText('俯卧', 'Lying down'),'Sitting':uiText('坐姿', 'Sitting'),'Sniffing':uiText('嗅闻', 'Sniffing'),'Standing':uiText('站立', 'Standing'),'Trotting':uiText('小跑', 'Trotting'),'Walking':uiText('行走', 'Walking')};
 const colors = ['#5794f4','#eaa36c','#63bba1'];
 const signalColors = ['#447ed1','#ce8a48','#42957a'];
 const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -77,27 +77,27 @@ function drawCapture(canvas, offset) {
   });
   if(progress<1){ctx.strokeStyle='#b4c8ec';ctx.setLineDash([3,3]);ctx.beginPath();ctx.moveTo(x(limit),t);ctx.lineTo(x(limit),b);ctx.stroke();}
   ctx.restore();
-  if (!rows.length) {ctx.fillStyle='#9aa8ba';ctx.textAlign='center';ctx.fillText('等待开发板数据…',(l+r)/2,(t+b)/2);}
+  if (!rows.length) {ctx.fillStyle='#9aa8ba';ctx.textAlign='center';ctx.fillText(uiText('等待开发板数据…', 'Waiting for sensor data…'),(l+r)/2,(t+b)/2);}
 }
 
 function renderCapture() {
   updateDeviceButtons();
   if(!state.capture) return;
   const rows=captureRows(), duration=captureDuration();
-  $('capture-count').innerHTML=rows.length.toLocaleString()+'<span> 组</span>';
+  $('capture-count').innerHTML=rows.length.toLocaleString()+uiText('<span> 组</span>', '<span> samples</span>');
   $('capture-duration').innerHTML=duration.toFixed(2)+'<span> s</span>';
   $('capture-rate').innerHTML=(duration>0?(rows.length-1)/duration:0).toFixed(1)+'<span> Hz</span>';
   $('capture-time').textContent=(device.hasSession?duration:duration*state.captureProgress).toFixed(2)+' / '+duration.toFixed(2)+' s';
   $('capture-seek').value=Math.round(state.captureProgress*1000);
   $('capture-play').textContent=(device.hasSession?device.recording:state.capturePlaying)?'Ⅱ':'▶';
-  $('capture-play').setAttribute('aria-label',device.hasSession?(device.recording?'暂停采集':'继续采集'):(state.capturePlaying?'暂停采集回放':'播放采集记录'));
+  $('capture-play').setAttribute('aria-label',device.hasSession?(device.recording?uiText('暂停采集', 'Pause recording'):uiText('继续采集', 'Resume recording')):(state.capturePlaying?uiText('暂停采集回放', 'Pause playback'):uiText('播放采集记录', 'Play recording')));
   $('capture-download').disabled=rows.length===0;
   $('capture-seek').disabled=device.hasSession;
   $('capture-play').disabled=device.hasSession;
-  $('capture-reset').textContent=device.hasSession?'返回示例 ↺':'重置 ↺';
-  $('capture-mode').textContent=device.hasSession?`${device.sessionKind==='ble'?'BLE':'USB'}记录${device.status?' · '+device.status:''}`:device.ready?`${device.kind==='ble'?'BLE':'USB'}已连接 · 示例回放`:'真实采集回放';
-  $('capture-loss').innerHTML=device.hasSession?`${device.parser.dropped}<span> 点</span>`:'—';
-  $('capture-detail').textContent=device.hasSession?`目标 ${device.hz} Hz · ${device.count?`${device.count}点批次`:'连续采集'} · 板端漏采 / 溢出 ${device.parser.missed} · 数据保留在本页，请及时导出。`:'连接开发板后点击「开始记录」。';
+  $('capture-reset').textContent=device.hasSession?uiText('返回示例 ↺', 'Back to sample ↺'):uiText('重置 ↺', 'Reset ↺');
+  $('capture-mode').textContent=device.hasSession?`${device.sessionKind==='ble'?'BLE':'USB'}${uiText('记录', ' recording')}${device.status?' · '+device.status:''}`:device.ready?`${device.kind==='ble'?'BLE':'USB'}${uiText('已连接 · 示例回放', ' connected · Sample replay')}`:uiText('真实采集回放', 'Recorded sample');
+  $('capture-loss').innerHTML=device.hasSession?`${device.parser.dropped}${uiText('<span> 点</span>', '<span> samples</span>')}`:'—';
+  $('capture-detail').textContent=device.hasSession?`${uiText('目标 ', 'Target ')}${device.hz} Hz · ${device.count?`${device.count}${uiText('点批次', ' samples per batch')}`:uiText('连续采集', 'Continuous')} · ${uiText('板端漏采 / 溢出 ', 'Board losses / overflow ')}${device.parser.missed}${uiText(' · 数据保留在本页，请及时导出。', ' · Export before leaving this page.')}`:uiText('连接开发板后点击「开始记录」。', 'Connect a board, then select Record.');
   showCaptureError(device.error);
   drawCapture($('capture-acc'),1);drawCapture($('capture-gyro'),4);
 }
@@ -126,48 +126,59 @@ function setBehaviorPlaying(playing, completed=false) {
     state.behaviorStarted=performance.now()-state.behaviorProgress/hz*1000;
   }
   $('behavior-play').textContent=playing?'Ⅱ':'▶';
-  $('behavior-play').setAttribute('aria-label',playing?'暂停行为信号':'播放当前行为信号');
+  $('behavior-play').setAttribute('aria-label',playing?uiText('暂停行为信号', 'Pause signal'):uiText('播放当前行为信号', 'Play signal'));
   $('ai-pipeline').classList.toggle('processing',playing);
   $('ai-pipeline').classList.toggle('inference-complete',completed);
   $('prediction-label').closest('.prediction-panel').setAttribute('aria-busy',String(playing));
-  $('run-inference').innerHTML=playing?'正在读取信号 <span aria-hidden="true">· · ·</span>':'播放识别过程 <span aria-hidden="true">→</span>';
-  $('inference-status-text').textContent=playing?'读取信号…':completed?'行为概率已生成':'准备就绪';
+  $('run-inference').innerHTML=playing?uiText('正在读取信号 <span aria-hidden="true">· · ·</span>', 'Reading signal <span aria-hidden="true">· · ·</span>'):uiText('播放识别过程 <span aria-hidden="true">→</span>', 'Play prediction <span aria-hidden="true">→</span>');
+  $('inference-status-text').textContent=playing?uiText('读取信号…', 'Reading signal…'):completed?uiText('行为概率已生成', 'Prediction ready'):uiText('准备就绪', 'Ready');
 }
 
 function renderSamples() {
   const list=$('sample-list');list.replaceChildren();
-  const species=state.species==='dog'?'犬':'猫';
-  $('sample-total').textContent=`${species} · ${currentSamples().length} 个样本`;
+  const species=state.species==='dog'?uiText('犬', 'Dog'):uiText('猫', 'Cat');
+  $('sample-total').textContent=`${species} · ${currentSamples().length}${uiText(' 个样本', ' samples')}`;
   currentSamples().forEach((s,i) => {
     const button=document.createElement('button');button.className='sample-button';button.type='button';
     button.setAttribute('aria-pressed',String(i===state.selected));
-    button.setAttribute('aria-label',`${species}样本 ${i+1}，${labels[s.label]}`);
+    button.setAttribute('aria-label',`${species}${uiText('样本 ', ' sample ')}${i+1}${uiText('，', ', ')}${labels[s.label]}`);
     button.innerHTML=`<span class="sample-number">${String(i+1).padStart(2,'0')}</span><span><strong>${labels[s.label]}</strong><small>${s.label}</small></span><span class="sample-status ${s.prediction===s.label?'':'error'}" aria-hidden="true"></span>`;
     button.addEventListener('click',()=>{selectSample(i);state.behaviorProgress=0;setBehaviorPlaying(true);});
     list.append(button);
   });
 }
 
-function selectSample(index, scroll=false) {
+function selectSample(index) {
   state.selected=index;state.hover=null;setBehaviorPlaying(false);
+  const alternatePage = new URL(document.querySelector('.switch').href);
+  alternatePage.searchParams.set('species', state.species);
+  alternatePage.searchParams.set('sample', String(index));
+  document.querySelector('.switch').href = alternatePage.href;
   $('signal-tooltip').hidden=true;
   const s=currentSample();if(!s)return;
   const {last,hz}=sampleTiming();
   const channels=s.signal[0].length;
   state.behaviorProgress=last;
   renderSamples();
-  if(scroll)$('sample-list').children[index].scrollIntoView({block:'nearest',inline:'nearest',behavior:reducedMotion?'instant':'smooth'});
-  const species=state.species==='dog'?'犬只':'猫咪';
-  $('signal-title').textContent=`${species}样本 ${String(index+1).padStart(2,'0')}`;
-  $('signal-kind').textContent=`${hz} Hz · ${channels===3?'三轴加速度':'六轴 IMU'}`;
-  $('signal-caption').textContent=`${channels} 轴 IMU 波形`;
-  $('behavior-signal').setAttribute('aria-label',`${species}的 ${channels} 通道 IMU 信号`);
-  $('model-spec').textContent=`${currentSet().classes.length} 类行为`;
+  // Reveal the chosen sample without moving the page vertically.
+  const list = $('sample-list');
+  if (list.scrollWidth > list.clientWidth) {
+    const bounds = list.getBoundingClientRect();
+    const item = list.children[index].getBoundingClientRect();
+    const left = Math.min(0, item.left - bounds.left) + Math.max(0, item.right - bounds.right);
+    list.scrollBy({left, behavior: reducedMotion ? 'instant' : 'smooth'});
+  }
+  const species=state.species==='dog'?uiText('犬只', 'Dog'):uiText('猫咪', 'Cat');
+  $('signal-title').textContent=`${species}${uiText('样本 ', ' sample ')}${String(index+1).padStart(2,'0')}`;
+  $('signal-kind').textContent=`${hz} Hz · ${channels===3?uiText('三轴加速度', '3-axis acceleration'):uiText('六轴 IMU', '6-axis IMU')}`;
+  $('signal-caption').textContent=`${channels}${uiText(' 轴 IMU 波形', '-axis IMU signal')}`;
+  $('behavior-signal').setAttribute('aria-label',`${species}${uiText('的 ', ' · ')}${channels}${uiText(' 通道 IMU 信号', '-channel IMU signal')}`);
+  $('model-spec').textContent=`${currentSet().classes.length}${uiText(' 类行为', ' behaviors')}`;
   $('truth-label').textContent=labels[s.label];
   window.GoCollarsBehaviors.select(state.species,s.label);
   $('prediction-label').textContent=labels[s.prediction];$('prediction-en').textContent=s.prediction;
   const match=s.prediction===s.label;
-  $('prediction-match').textContent=match?'✓ 与真实标签一致':'↔ 与真实标签有差异';
+  $('prediction-match').textContent=match?uiText('✓ 与真实标签一致', '✓ Matches label'):uiText('↔ 与真实标签有差异', '↔ Differs from label');
   $('prediction-match').className='match-badge'+(match?'':' mismatch');
   const classes=currentSet().classes;
   const container=$('probabilities');
@@ -192,7 +203,7 @@ function selectSample(index, scroll=false) {
     .filter(([,prediction])=>prediction!==undefined).map(([name,prediction])=>{
       const row=document.createElement('p');
       const result=document.createElement('strong');
-      result.textContent=labels[prediction] || '无有效标签';
+      result.textContent=labels[prediction] || uiText('无有效标签', 'No valid label');
       row.append(name+' ',result);
       return row;
     }));
@@ -235,27 +246,9 @@ function drawBehavior() {
   }
 }
 
-function heroFrame(time) {
-  const surface=setupCanvas($('hero-particles'));if(!surface)return;
-  const {ctx,width,height}=surface;
-  const palette=['#4285f4','#e5ab41','#56a47c','#e78c6e'];
-  const moving=reducedMotion?0:time*.0001;
-  for(let i=0;i<22;i++){
-    const angle=i*2.39996+moving*(i%2?1:-1);
-    const rad=.35+(i%5)*.017;
-    const x=width/2+Math.cos(angle)*width*rad,y=height/2+Math.sin(angle)*height*rad;
-    const size=i%5===0?3.7:1.8;
-    ctx.fillStyle=palette[i%4];ctx.globalAlpha=i%3===0?.65:.26;ctx.beginPath();ctx.arc(x,y,size,0,Math.PI*2);ctx.fill();
-  }
-  ctx.globalAlpha=1;
-}
-
 let lastPaint=0;
-const heroVisible={value:true};
-new IntersectionObserver(entries=>{heroVisible.value=entries[0].isIntersecting;}).observe($('hero-visual'));
 function frame(time) {
   if(!document.hidden&&time-lastPaint>32){
-    if(heroVisible.value)heroFrame(time);
     if(state.capturePlaying&&!device.hasSession&&state.capture){state.captureProgress=Math.min(1,(time-state.captureStarted)/(captureDuration()*1000));if(state.captureProgress>=1)state.capturePlaying=false;renderCapture();}
     if(device.recording)renderCapture();
     if(state.behaviorPlaying){
@@ -263,7 +256,7 @@ function frame(time) {
       state.behaviorProgress=Math.min(last,(time-state.behaviorStarted)/1000*hz);
       updateBehaviorPosition();
       const progress=state.behaviorProgress/last;
-      $('inference-status-text').textContent=progress<.35?'读取信号…':progress<.73?'提取运动模式…':'生成行为分布…';
+      $('inference-status-text').textContent=progress<.35?uiText('读取信号…', 'Reading signal…'):progress<.73?uiText('提取运动模式…', 'Analyzing motion…'):uiText('生成行为分布…', 'Computing probabilities…');
       if(state.behaviorProgress>=last)setBehaviorPlaying(false,true);
       drawBehavior();
     }
@@ -278,10 +271,10 @@ function showCaptureError(message){$('capture-error').textContent=message;$('cap
 function exportCapture(){
   if(device.hasSession){download(device.csv(),`gocollars_${device.sessionKind}_${device.hz}hz.csv`);device.dirty=false;}
   else download(state.capture.columns.join(',')+'\n'+state.capture.samples.map(row=>row.join(',')).join('\n'),'gocollars_usb_demo.csv');
-  toast('CSV 已导出');
+  toast(uiText('CSV 已导出', 'CSV exported'));
 }
 async function startCapture(){
-  if(device.dirty&&!confirm('开始新记录会替换当前记录。请先导出需要保留的数据，是否继续？'))return;
+  if(device.dirty&&!confirm(uiText('开始新记录会替换当前记录。请先导出需要保留的数据，是否继续？', 'A new recording will replace the current one. Export any data you wish to keep first. Continue?')))return;
   try{await device.start(Number($('capture-hz').value),$('capture-type').value==='batch'?Number($('capture-points').value):0);}
   catch(error){showCaptureError(error.message);}
 }
@@ -296,13 +289,13 @@ function updateDeviceButtons(){
   const usbSupported=window.isSecureContext&&Boolean(navigator.serial);
   const locked=device.busy||device.closing;
   $('ble-connect').disabled=locked||(!device.connected&&!bleSupported);
-  $('ble-connect').textContent=device.connected?'断开设备':device.lastBle?'重新连接蓝牙':'连接蓝牙';
+  $('ble-connect').textContent=device.connected?uiText('断开设备', 'Disconnect'):device.lastBle?uiText('重新连接蓝牙', 'Reconnect BLE'):uiText('连接蓝牙', 'Connect BLE');
   $('usb-connect').disabled=locked||device.connected||!usbSupported;
   $('ble-choose').hidden=!bleSupported||device.connected||!device.lastBle;
   $('ble-choose').disabled=locked;
-  const transport=device.kind==='ble'?'蓝牙':'USB';
-  const hint=bleSupported?'开发板需通电。':usbSupported?'浏览器不支持蓝牙，可使用 USB。':'请在桌面 Chrome 中通过 localhost 或 HTTPS 打开。';
-  $('connection-status').textContent=device.closing?'正在断开…':device.busy&&!device.connected?`正在连接${transport}…`:device.ready?`${transport}已连接`:device.error||device.status||hint;
+  const transport=device.kind==='ble'?uiText('蓝牙', 'Bluetooth'):'USB';
+  const hint=bleSupported?uiText('开发板需通电。', 'Power on the board.'):usbSupported?uiText('浏览器不支持蓝牙，可使用 USB。', 'Bluetooth unavailable. Use USB.'):uiText('请在桌面 Chrome 中通过 localhost 或 HTTPS 打开。', 'Open in desktop Chrome via localhost or HTTPS.');
+  $('connection-status').textContent=device.closing?uiText('正在断开…', 'Disconnecting…'):device.busy&&!device.connected?uiText(`正在连接${transport}…`, `Connecting to ${transport}…`):device.ready?uiText(`${transport}已连接`, `${transport} connected`):device.error||device.status||hint;
   $('capture-start').disabled=!device.ready||locked||device.recording;
   $('capture-stop').disabled=!device.recording||locked;
   for(const id of ['capture-hz','capture-type','capture-points'])$(id).disabled=device.recording||locked;
@@ -310,15 +303,15 @@ function updateDeviceButtons(){
 }
 
 function bindEvents() {
-  $('next-sample').addEventListener('click',()=>{if(state.data){selectSample((state.selected+1)%currentSamples().length,true);state.behaviorProgress=0;setBehaviorPlaying(true);}});
+  $('next-sample').addEventListener('click',()=>{if(state.data){selectSample((state.selected+1)%currentSamples().length);state.behaviorProgress=0;setBehaviorPlaying(true);}});
   $('capture-play').addEventListener('click',()=>{
     if(!state.capture||device.hasSession)return;
     state.capturePlaying=!state.capturePlaying;if(state.capturePlaying){if(state.captureProgress>=1)state.captureProgress=0;state.captureStarted=performance.now()-state.captureProgress*captureDuration()*1000;}renderCapture();
   });
   $('capture-seek').addEventListener('input',event=>{state.capturePlaying=false;state.captureProgress=Number(event.target.value)/1000;renderCapture();});
   $('capture-reset').addEventListener('click',()=>{
-    if(device.recording||device.busy){toast('请先停止记录');return;}
-    if(device.dirty&&!confirm('返回示例会清空本次记录，请先导出CSV。是否继续？'))return;
+    if(device.recording||device.busy){toast(uiText('请先停止记录', 'Stop the recording first.'));return;}
+    if(device.dirty&&!confirm(uiText('返回示例会清空本次记录，请先导出CSV。是否继续？', 'Returning to the sample clears this recording. Export it first. Continue?')))return;
     device.hasSession=false;device.samples=[];device.dirty=false;device.error='';device.parser.reset();
     state.capturePlaying=false;state.captureProgress=device.connected?1:0;renderCapture();
   });
@@ -329,7 +322,7 @@ function bindEvents() {
   $('behavior-play').addEventListener('click',()=>{if(state.data)setBehaviorPlaying(!state.behaviorPlaying);});
   $('run-inference').addEventListener('click',()=>{if(state.data){state.behaviorProgress=0;setBehaviorPlaying(true);}});
   $('behavior-seek').addEventListener('input',event=>{setBehaviorPlaying(false);state.behaviorProgress=Number(event.target.value);updateBehaviorPosition();drawBehavior();});
-  $('view-image').addEventListener('click',()=>{const s=currentSample();if(!s)return;$('original-image').src=s.image;$('original-image').alt=`样本的${s.signal[0].length}通道波形`;$('image-dialog-title').textContent=`样本 ${String(s.number).padStart(2,'0')} · ${labels[s.label]} · 原始波形图`;$('image-dialog').showModal();});
+  $('view-image').addEventListener('click',()=>{const s=currentSample();if(!s)return;$('original-image').src=s.image;$('original-image').alt=`${uiText('样本的', 'Sample with ')}${s.signal[0].length}${uiText('通道波形', '-channel signal')}`;$('image-dialog-title').textContent=`${uiText('样本 ', ' sample ')}${String(s.number).padStart(2,'0')} · ${labels[s.label]} · ${uiText('原始波形图', 'Original signal')}`;$('image-dialog').showModal();});
   document.querySelectorAll('.dialog-close').forEach(button=>button.addEventListener('click',()=>button.closest('dialog').close()));
   document.querySelectorAll('dialog').forEach(dialog=>dialog.addEventListener('click',event=>{if(event.target===dialog){const r=dialog.getBoundingClientRect();if(event.clientX<r.left||event.clientX>r.right||event.clientY<r.top||event.clientY>r.bottom)dialog.close();}}));
   $('ble-connect').addEventListener('click',()=>connectDevice('ble'));
@@ -349,15 +342,15 @@ function bindEvents() {
     tip.style.left=Math.max(0,Math.min(rect.width-190,x+12))+'px';tip.style.top=Math.max(0,Math.min(rect.height-90,y-75))+'px';drawBehavior();
   });
   $('behavior-signal').addEventListener('pointerleave',()=>{state.hover=null;$('signal-tooltip').hidden=true;drawBehavior();});
-  let resizeQueued=false;new ResizeObserver(()=>{if(!resizeQueued){resizeQueued=true;requestAnimationFrame(()=>{renderCapture();drawBehavior();heroFrame(performance.now());resizeQueued=false;});}}).observe(document.body);
+  let resizeQueued=false;new ResizeObserver(()=>{if(!resizeQueued){resizeQueued=true;requestAnimationFrame(()=>{renderCapture();drawBehavior();resizeQueued=false;});}}).observe(document.body);
   window.addEventListener('beforeunload',event=>{if(device.dirty){event.preventDefault();event.returnValue='';}});
 }
 
-async function loadData(path){const response=await fetch(path);if(!response.ok)throw new Error('无法载入 '+path);return response.json();}
+async function loadData(path){const response=await fetch(path);if(!response.ok)throw new Error(uiText('无法载入 ', 'Could not load ')+path);return response.json();}
 async function init(){
   bindEvents();requestAnimationFrame(frame);
   const results=await Promise.allSettled([loadData('assets/data/capture.json'),loadData('assets/data/samples.json?v=feed-r1')]);
-  if(results[0].status==='fulfilled'){state.capture=results[0].value;renderCapture();}else{showCaptureError('采集数据载入失败。请通过本地 HTTP 服务打开页面并刷新。');}
+  if(results[0].status==='fulfilled'){state.capture=results[0].value;renderCapture();}else{showCaptureError(uiText('采集数据载入失败。请通过本地 HTTP 服务打开页面并刷新。', 'Could not load the recording. Open this page via HTTP and refresh.'));}
   if(results[1].status==='fulfilled'){
     state.data=results[1].value;
     for(const [species,id] of [['dog','behavior-gallery'],['cat','cat-gallery']]){
@@ -368,8 +361,11 @@ async function init(){
         if(index>=0){selectSample(index);state.behaviorProgress=0;setBehaviorPlaying(true);}
       },species);
     }
-    selectSample(0);
-  }else{$('signal-title').textContent='样本载入失败';toast('样本数据载入失败，请检查本地服务。');}
+    const query = new URLSearchParams(location.search);
+    state.species = query.get('species') === 'cat' ? 'cat' : 'dog';
+    const index = Number(query.get('sample'));
+    selectSample(Number.isInteger(index) && currentSamples()[index] ? index : 0);
+  }else{$('signal-title').textContent=uiText('样本载入失败', 'Sample unavailable');toast(uiText('样本数据载入失败，请检查本地服务。', 'Could not load samples. Check the local server.'));}
 
 }
 init();

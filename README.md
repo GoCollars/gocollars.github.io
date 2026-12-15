@@ -1,7 +1,10 @@
 # GoCollars
 
-宠物健康科技 · [访问网站](https://gocollars.github.io/)
+Pet tech & open research · [Visit gocollars.github.io](https://gocollars.github.io/)
 
-独立静态页面，包含 USB/BLE IMU 实采、记录回放、宠物行为识别演示与下一步方向。交互演示使用已保存结果；模型总分来自完整测试集。
+Static bilingual site (English default, Chinese at `zh.html`) featuring:
+- **Platform overview** (`index.html`, `zh.html`)
+- **OPAL v0.1.0 open pet data protocol** (`opal.html`, `opal-zh.html`, `OPAL-en.md`, `OPAL-zh.md`)
+- **Interactive pet behavior recognition & USB/BLE IMU capture demo** (`demo/index.html`, `demo/zh.html`)
 
-无需依赖安装。可用任意静态 HTTP 服务器本地预览。
+No build step required. Preview locally with any static HTTP server (`python3 -m http.server`).

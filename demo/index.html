@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f5f5f7">
+  <meta name="description" content="Choose an activity to replay the collar signal and compare the model’s prediction with the recorded behavior.">
+  <title>Pet Behavior Recognition · GoCollars</title>
+  <link rel="alternate" hreflang="x-default" href="index.html">
+  <link rel="alternate" hreflang="en" href="index.html">
+  <link rel="alternate" hreflang="zh-CN" href="zh.html">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="sections.css?v=ble-r1">
+  <link rel="stylesheet" href="behaviors.css">
+  <link rel="stylesheet" href="assets/research/behavior-update.css?v=behavior-2">
+  <script src="../site.js" defer></script>
+  <script src="behaviors.js?v=shared-r5" defer></script>
+  <script src="device.js?v=ble-r1" defer></script>
+  <script src="app.js?v=behavior-2" defer></script>
+  <link rel="stylesheet" href="languages.css?v=behavior-4">
+</head>
+<body>
+  <header class="site-nav">
+    <div class="wrap nav-inner">
+      <a class="brand" href="../index.html">
+        <svg viewBox="0 0 32 32" aria-hidden="true">
+          <rect x="3" y="3" width="11" height="11" rx="5.5" fill="#4285f4"/>
+          <rect x="18" y="3" width="11" height="11" rx="5.5" fill="#fbbc04"/>
+          <rect x="3" y="18" width="11" height="11" rx="5.5" fill="#ea5939"/>
+          <path d="M23.5 18a5.5 5.5 0 0 1 0 11H18v-5.5a5.5 5.5 0 0 1 5.5-5.5" fill="#34a879"/>
+        </svg>
+        <span>GoCollars</span>
+      </a>
+      <nav class="nav-links" aria-label="Main navigation">
+        <a href="../index.html#products">Platform</a>
+        <a href="../opal.html">OPAL</a>
+        <a href="index.html" aria-current="page">Behavior Demo</a>
+        <a href="../index.html#collaborate">Collaborate</a>
+      </nav>
+      <div class="nav-tools">
+        <a class="lang-switch switch" href="zh.html" lang="zh-CN" hreflang="zh-CN">中文</a>
+        <a class="git-pill" href="https://github.com/GoCollars">GitHub ↗</a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="behavior-section" aria-labelledby="behavior-title">
+      <div class="wrap">
+        <div class="study-heading">
+          <span>Open research</span>
+          <h1 id="behavior-title">Pet behavior recognition</h1>
+          <p>Pick an activity to replay the collar signal and compare model predictions with ground truth.</p>
+        </div>
+        <h2 id="dog-actions-title" class="action-row-title">Dogs</h2>
+        <div id="behavior-gallery" class="behavior-gallery" role="group" aria-labelledby="dog-actions-title"></div>
+        <h2 id="cat-actions-title" class="action-row-title">Cats</h2>
+        <div id="cat-gallery" class="behavior-gallery cat-gallery" role="group" aria-labelledby="cat-actions-title"></div>
+        <div class="sample-strip"><div class="panel-kicker">Choose a sample <span id="sample-total">10 samples</span></div><div id="sample-list" class="sample-list" aria-label="Samples"></div></div>
+        <div class="behavior-workspace" id="ai-pipeline">
+          <div class="signal-panel">
+            <div class="flow-step"><span>01</span> IMU input</div>
+            <div class="signal-toolbar"><div><span class="dark-dot"></span><strong id="signal-title">Loading samples</strong></div><button class="icon-text light-text" id="view-image" type="button">Original ↗</button></div>
+            <div class="signal-stage"><canvas id="behavior-signal" role="img" aria-label="IMU inputs with raw values on the vertical axis"></canvas><div class="signal-tooltip" id="signal-tooltip" hidden></div></div>
+            <div class="signal-footer"><span id="signal-kind">100 Hz · 6-axis IMU</span><span id="signal-position">0.00 — 2.00 s</span></div>
+            <div class="signal-controls"><button class="round-play dark-play" id="behavior-play" type="button" aria-label="Play signal">▶</button><input id="behavior-seek" type="range" min="0" max="199" value="199" aria-label="Signal playback"><a class="signal-download" id="sample-download" download>CSV ↓</a></div>
+            <div class="truth-bar"><span>Ground truth</span><strong id="truth-label">—</strong><span class="truth-tag">GROUND TRUTH</span></div>
+          </div>
+          <div class="model-panel">
+            <div class="flow-step"><span>02</span> Model</div>
+            <div class="model-visual"><div class="flow-wire wire-in"><i></i><i></i><i></i></div><div class="model-orbit orbit-a"></div><div class="model-orbit orbit-b"></div><div class="ai-core"><div class="ai-core-grid"><i></i><i></i><i></i><i></i></div><strong>Gula-Act-2.0</strong><span>AI model</span></div><div class="flow-wire wire-out"><i></i><i></i><i></i></div></div>
+            <div class="model-description"><h3>From motion<br>to behavior.</h3><p id="model-spec">7 behaviors</p></div>
+            <button id="run-inference" class="run-inference" type="button">Play prediction <span aria-hidden="true">→</span></button>
+            <div class="inference-status" id="inference-status" role="status"><span></span><span id="inference-status-text">Ready</span></div>
+            <span class="replay-label">Recorded prediction</span>
+          </div>
+          <aside class="prediction-panel">
+            <div class="flow-step output-step"><span>03</span> Model output</div>
+            <div class="prediction-result"><strong id="prediction-label">—</strong><span id="prediction-en">—</span><span id="prediction-match" class="match-badge">—</span></div>
+            <div class="probability-heading"><span>Probabilities</span></div>
+            <div id="probabilities" class="probabilities"></div>
+            <div class="sample-comparison" id="model-comparison" aria-live="polite"></div>
+          </aside>
+        </div>
+        <div class="demo-bottom"><button type="button" class="text-link" id="next-sample">Next sample <span aria-hidden="true">→</span></button></div>
+      </div>
+      <section class="results-section compact-results" aria-labelledby="results-title">
+      <div class="wrap"><div class="section-heading"><div><h2 id="results-title">Model performance</h2><p>Balanced accuracy</p></div></div><div class="model-plots"><article class="model-plot" aria-labelledby="dog-plot-title"><header><h3 id="dog-plot-title">9 test dogs</h3><span class="plot-delta" aria-label="4.33 percentage point gain from 1.0 to 2.0">1.0 → 2.0 &ensp;+4.33 pp</span></header><div class="plot-inner"><div class="plot-ticks" aria-hidden="true"><span>100%</span><span>75%</span><span>50%</span><span>25%</span><span>0%</span></div><div class="plot-body"><ol><li class="plot-column plot-v1"><div class="plot-track" style="--value:78.20230%"><span class="plot-number">78.20%</span><i aria-hidden="true"></i></div><span class="plot-label">Gula-Act-1.0</span></li><li class="plot-column plot-v2"><div class="plot-track" style="--value:82.52830%"><span class="plot-number">82.53%</span><i aria-hidden="true"></i></div><span class="plot-label">Gula-Act-2.0</span></li><li class="plot-column "><div class="plot-track" style="--value:55.60444%"><span class="plot-number">55.60%</span><i aria-hidden="true"></i></div><span class="plot-label">GPT‑6.1 Sol</span></li><li class="plot-column "><div class="plot-track" style="--value:39.01092%"><span class="plot-number">39.01%</span><i aria-hidden="true"></i></div><span class="plot-label">Qwen4-Max</span></li></ol><svg class="plot-gain" viewBox="0 0 400 100" preserveAspectRatio="none" aria-hidden="true"><path d="M84 21.798 L114 17.472 m-7 -1.5 7 1.5 -5 3"/></svg></div></div></article><article class="model-plot" aria-labelledby="cat-plot-title"><header><h3 id="cat-plot-title">2 test cats</h3><span class="plot-delta" aria-label="9.44 percentage point gain from 1.0 to 2.0">1.0 → 2.0 &ensp;+9.44 pp</span></header><div class="plot-inner"><div class="plot-ticks" aria-hidden="true"><span>100%</span><span>75%</span><span>50%</span><span>25%</span><span>0%</span></div><div class="plot-body"><ol><li class="plot-column plot-v1"><div class="plot-track" style="--value:53.16552%"><span class="plot-number">53.17%</span><i aria-hidden="true"></i></div><span class="plot-label">Gula-Act-1.0</span></li><li class="plot-column plot-v2"><div class="plot-track" style="--value:62.60503%"><span class="plot-number">62.61%</span><i aria-hidden="true"></i></div><span class="plot-label">Gula-Act-2.0</span></li><li class="plot-column "><div class="plot-track" style="--value:40.65934%"><span class="plot-number">40.66%</span><i aria-hidden="true"></i></div><span class="plot-label">GPT‑6.1 Sol</span></li><li class="plot-column "><div class="plot-track" style="--value:41.22444%"><span class="plot-number">41.22%</span><i aria-hidden="true"></i></div><span class="plot-label">Qwen4-Max</span></li></ol><svg class="plot-gain" viewBox="0 0 400 100" preserveAspectRatio="none" aria-hidden="true"><path d="M84 46.834 L114 37.395 m-7 -1.5 7 1.5 -5 3"/></svg></div></div></article></div></div></section>
+    </section>
+
+    <details class="capture-section wrap">
+      <summary>Sensor playback and device capture</summary>
+      <div class="capture-workspace">
+        <aside class="device-panel">
+          <div class="panel-kicker">THE LITTLE SENSOR</div>
+          <div class="board-scene" aria-label="IMU board illustration"><div class="board-shadow"></div><div class="sensor-board"><div class="usb-socket"></div><span class="board-silkscreen">GoCollars</span><div class="board-antenna"></div><div class="board-chip"><span>IMU<br>6 AXIS</span></div><div class="imu-chip"></div><span class="board-led"></span><span class="board-label">MOTION · PCB</span><div class="pins pins-left"></div><div class="pins pins-right"></div></div><span class="board-orbit"></span></div>
+          <div class="device-name">One board.<br>Six axes.</div>
+          <div class="device-specs"><span>Accelerometer<strong>X · Y · Z</strong></span><span>Gyroscope<strong>X · Y · Z</strong></span><span>Connection<strong>BLE / USB serial</strong></span></div>
+          <div class="device-connection">
+            <button class="button usb-button" id="ble-connect" type="button">Connect BLE</button>
+            <div class="device-alternatives">
+              <button class="icon-text" id="usb-connect" type="button">Use USB</button>
+              <button class="icon-text" id="ble-choose" type="button" hidden>Choose another device</button>
+            </div>
+            <p class="device-note" id="connection-status" role="status">Power on the board.</p>
+          </div>
+        </aside>
+        <div class="capture-main">
+          <div class="workspace-toolbar"><div><span class="status-dot blue-dot" id="capture-dot"></span><strong id="capture-mode">Recorded sample</strong></div><button class="icon-text" id="capture-download" type="button">Export CSV <span aria-hidden="true">↓</span></button></div>
+          <div class="capture-controls" aria-label="Recording controls">
+            <label>Sample rate<select id="capture-hz"><option>10</option><option>20</option><option>25</option><option>50</option><option selected>100</option><option>200</option></select><span>Hz</span></label>
+            <label>Mode<select id="capture-type"><option value="continuous">Continuous</option><option value="batch">Fixed size</option></select></label>
+            <label id="capture-points-label" hidden>Batch size<input id="capture-points" type="number" min="1" max="60000" step="1" value="200"></label>
+            <button class="button capture-start" id="capture-start" type="button" disabled>Record</button><button class="icon-text" id="capture-stop" type="button" disabled>Stop</button>
+          </div>
+          <div class="capture-stats"><div><small>Samples</small><strong id="capture-count">187<span> samples</span></strong></div><div><small>Duration</small><strong id="capture-duration">9.95<span> s</span></strong></div><div><small>Average rate</small><strong id="capture-rate">18.7<span> Hz</span></strong></div><div><small>Missing samples</small><strong id="capture-loss">—</strong></div></div>
+          <div class="capture-chart"><div class="chart-heading"><h3>Acceleration <span>g</span></h3><div class="axis-legend"><span class="axis-x">X</span><span class="axis-y">Y</span><span class="axis-z">Z</span></div></div><canvas id="capture-acc" role="img" aria-label="Three-axis acceleration"></canvas></div>
+          <div class="capture-chart"><div class="chart-heading"><h3>Angular velocity <span>°/s</span></h3><div class="axis-legend"><span class="axis-x">X</span><span class="axis-y">Y</span><span class="axis-z">Z</span></div></div><canvas id="capture-gyro" role="img" aria-label="Three-axis angular velocity"></canvas></div>
+          <div class="playback-bar"><button class="round-play" id="capture-play" type="button" aria-label="Play recording">▶</button><input id="capture-seek" type="range" min="0" max="1000" value="1000" aria-label="Recording playback"><span class="time-label" id="capture-time">9.95 / 9.95 s</span><button class="icon-text" id="capture-reset" type="button">Reset ↺</button></div>
+          <p class="capture-detail" id="capture-detail"></p>
+          <p class="inline-error" id="capture-error" role="alert" hidden></p>
+        </div>
+      </div>
+      <div class="connection-note"><span aria-hidden="true">↳</span> The board replay and the behavior examples use separate recordings.</div>
+    </details>
+  </main>
+  <dialog id="image-dialog"><div class="dialog-header"><strong id="image-dialog-title">Original signal</strong><button class="dialog-close" type="button" aria-label="Close image">×</button></div><img id="original-image" alt="Original signal for this sample"><p id="signal-caption">6-axis IMU signal</p></dialog>
+  <div id="toast" class="toast" role="status" hidden></div>
+  <noscript><div class="noscript">Enable JavaScript for playback and sample selection.</div></noscript>
+</body>
+</html>

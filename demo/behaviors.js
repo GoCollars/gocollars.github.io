@@ -59,7 +59,7 @@ window.GoCollarsBehaviors = (() => {
 
   function picture(action, label) {
     const body = action === 'sitting' ? sitting() : action === 'lying' ? lying() : standing(action === 'sniffing');
-    return `<svg class="action-dog" viewBox="0 0 180 110" role="img" aria-label="${label}动作示意">
+    return `<svg class="action-dog" viewBox="0 0 180 110" role="img" aria-label="${label}${uiText('动作示意', ' illustration')}">
       <ellipse class="pet-shadow" cx="89" cy="94" rx="58" ry="3"/>
       <g class="pet-ground"><path d="M17 96H36M48 96H57M137 96H156"/></g>
       <g class="pet-speed"><path d="M17 53H31M11 64H26M22 75H34"/></g>
@@ -91,7 +91,7 @@ window.GoCollarsBehaviors = (() => {
         <g class="cat-head-position">${catHead}</g>
       </g>`;
     const bowl=action==='cat-feed'?'<path class="cat-bowl" d="M126 83h34l-5 12h-24z"/><path class="cat-detail" d="M128 85h29"/><circle class="cat-kibble" cx="136" cy="82" r="2"/><circle class="cat-kibble" cx="145" cy="81" r="2"/>':'';
-    return `<svg class="action-cat" viewBox="0 0 180 110" role="img" aria-label="猫咪${label}示意">
+    return `<svg class="action-cat" viewBox="0 0 180 110" role="img" aria-label="${uiText('猫咪', 'Cat ')}${label}${uiText('示意', ' illustration')}">
       <ellipse class="pet-shadow" cx="89" cy="95" rx="58" ry="3"/>${body}${bowl}
     </svg>`;
   }
@@ -103,7 +103,7 @@ window.GoCollarsBehaviors = (() => {
       button.className = 'action-card';
       button.dataset.action = actions[label];
       button.dataset.label = label;
-      button.setAttribute('aria-label', `${labels[label]}：查看对应 IMU 样本`);
+      button.setAttribute('aria-label', `${labels[label]}${uiText('：查看对应 IMU 样本', ' — view IMU sample')}`);
       button.setAttribute('aria-pressed', 'false');
       button.innerHTML = (species==='cat'?catPicture(actions[label], labels[label]):picture(actions[label], labels[label])) + `<span>${labels[label]}</span>`;
       button.addEventListener('click', () => onSelect(label));
